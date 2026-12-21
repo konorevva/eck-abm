@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#121213">
+  <g transform="matrix(1 0 0 1 2 3)">
+    <path d="M14 6 L6 6 L6 4 L14 4 L14 6 Z" fill-rule="nonzero"/>
+    <path d="M18 5 L20 5 L20 18 L0 18 L0 5 L2 5 L2 0 L18 0 L18 5 Z M2 16 L18 16 L18 7.618164 L10.00098 11.61816 L2 7.617188 L2 16 Z M4 6.380859 L10.00098 9.381836 L16 6.381836 L16 2 L4 2 L4 6.380859 Z" fill-rule="nonzero"/>
+  </g>
+</svg>

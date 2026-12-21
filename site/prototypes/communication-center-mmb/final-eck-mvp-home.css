@@ -1,0 +1,676 @@
+html[data-eck-final][data-eck-variant='mvp'] .entry-tabbar {
+  left: 21px;
+  right: 21px;
+  width: auto;
+  padding: 4px 6px;
+  border-radius: 31px;
+  background: rgb(255 255 255 / 40%);
+}
+
+html[data-eck-final][data-eck-variant='mvp'] .entry-tabbar button {
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 12px;
+  letter-spacing: normal;
+}
+
+html[data-eck-final][data-eck-variant='mvp'] .entry-tabbar .is-active {
+  background: rgb(30 43 68 / 8%);
+}
+
+html[data-eck-final][data-eck-variant='mvp'] .entry-tabbar button + button {
+  margin-inline-start: -8px;
+}
+
+html[data-eck-final][data-eck-variant='mvp'] .final-eck > .final-eck-hero {
+  height: 526px;
+}
+
+html[data-eck-final][data-eck-variant='mvp'][data-eck-stories='off'] .final-eck > .final-eck-hero {
+  height: 445px;
+}
+
+/* Overlap the blur radii and fade each independently toward the scroll area. */
+.eck-mvp-scroll-edge {
+  --eck-edge-direction: to bottom;
+  --eck-edge-surface: 255 255 255;
+  --eck-edge-opacity: 1;
+  position: absolute;
+  inset-inline: 0;
+  display: none;
+  pointer-events: none;
+  background: linear-gradient(var(--eck-edge-direction),
+    rgb(var(--eck-edge-surface) / calc(var(--eck-edge-tint-near, 86%) * var(--eck-edge-opacity))) 27%,
+    rgb(var(--eck-edge-surface) / calc(var(--eck-edge-tint-middle, 63%) * var(--eck-edge-opacity))) 51%,
+    rgb(var(--eck-edge-surface) / calc(28% * var(--eck-edge-opacity))) 66%,
+    rgb(var(--eck-edge-surface) / calc(8% * var(--eck-edge-opacity))) 82%,
+    transparent);
+}
+
+:is(.eck-mvp-home-bottom, .eck-mvp-support-bottom) {
+  --eck-edge-direction: to top;
+  --eck-edge-top: auto;
+  --eck-edge-bottom: 0;
+}
+
+.eck-mvp-scroll-edge::before,
+.eck-mvp-scroll-edge > span,
+.eck-mvp-scroll-edge::after {
+  position: absolute;
+  inset: var(--eck-edge-top, 0) 0 var(--eck-edge-bottom, auto);
+  height: var(--eck-edge-depth);
+  -webkit-backdrop-filter: blur(var(--eck-edge-radius));
+  backdrop-filter: blur(var(--eck-edge-radius));
+  mask-image: var(--eck-edge-mask, linear-gradient(var(--eck-edge-direction), #000 42%, transparent));
+  opacity: var(--eck-edge-opacity);
+  content: '';
+}
+
+.eck-mvp-scroll-edge::before {
+  --eck-edge-radius: .6px;
+  --eck-edge-depth: 100%;
+}
+
+.eck-mvp-scroll-edge > span {
+  --eck-edge-radius: 1.4px;
+  --eck-edge-depth: 75%;
+}
+
+.eck-mvp-scroll-edge::after {
+  --eck-edge-radius: 3px;
+  --eck-edge-depth: 55%;
+}
+
+html[data-eck-final] .eck-mvp-home-top {
+  --eck-edge-opacity: var(--final-eck-scroll-edge-opacity, 0);
+  inset: 0 calc(-1 * var(--final-eck-side-inset)) auto;
+  display: block;
+  height: calc(var(--final-eck-controls-height) + 56px);
+}
+
+html[data-eck-final][data-eck-variant='target'] .eck-mvp-home-top {
+  height: var(--final-eck-segments-top);
+}
+
+.final-eck[data-eck-library-pinned] .eck-mvp-home-top {
+  visibility: hidden;
+}
+
+/* Fade the tint independently of the blur as the rows pass under the heading. */
+.final-eck[data-eck-library-pinned] .final-eck-library-edge {
+  --eck-edge-mask: linear-gradient(#000 calc(100% - 28px), rgb(0 0 0 / 35%) calc(100% - 10px), transparent);
+  inset: calc(-1 * var(--final-eck-library-pin-top)) calc(-1 * var(--final-eck-side-inset))
+    calc(var(--final-eck-library-header-bottom) - var(--final-eck-library-fade));
+  z-index: -1;
+  display: block;
+  background: linear-gradient(to bottom,
+    rgb(255 255 255 / var(--eck-library-tint, 76%)) calc(100% - var(--final-eck-library-fade)),
+    rgb(255 255 255 / 35%) calc(100% - 22px),
+    rgb(255 255 255 / 9%) calc(100% - 11px),
+    transparent);
+}
+
+.final-eck-library-edge > span {
+  --eck-edge-depth: calc(100% - 10px);
+}
+
+.final-eck-library-edge::after {
+  --eck-edge-depth: calc(100% - 20px);
+}
+
+html[data-eck-final] #stage.is-spotlight:not(.is-subview) #spotlightShell > .eck-mvp-home-bottom {
+  --eck-edge-surface: 244 246 250;
+  bottom: 0;
+  z-index: 11;
+  display: block;
+  height: 144px;
+  opacity: 0;
+}
+
+html[data-eck-final][data-eck-variant='target'] #stage.is-spotlight:not(.is-subview) #spotlightShell:has(.final-eck[data-eck-library-pinned]) > .eck-mvp-home-bottom,
+html[data-eck-final][data-eck-variant='mvp']:not([data-eck-simplified])
+  #stage.is-spotlight:not(.is-subview) #spotlightShell > .eck-mvp-home-bottom {
+  --eck-edge-surface: 255 255 255;
+}
+
+html[data-eck-final] .eck-mvp-home-bottom > span {
+  --eck-edge-depth: 88%;
+  --eck-edge-radius: 2.6px;
+}
+
+html[data-eck-final] #stage.is-spotlight:not(.is-subview) #spotlightShell > .eck-mvp-home-bottom:has(+ .final-eck-mvp-dock[data-visible]) {
+  opacity: 1;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .final-eck-library-edge {
+    --eck-library-tint: 100%;
+  }
+
+  .eck-mvp-scroll-edge {
+    background: linear-gradient(var(--eck-edge-direction),
+      rgb(var(--eck-edge-surface) / var(--eck-edge-opacity)) 55%, transparent);
+  }
+
+  .eck-mvp-scroll-edge::before,
+  .eck-mvp-scroll-edge > span,
+  .eck-mvp-scroll-edge::after {
+    display: none;
+  }
+}
+
+html[data-eck-final] .final-eck-controls > button {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-eck-final] #chatView.is-empty:not(.is-contact, .has-task-questionnaire) > .flow-header {
+  --eck-compose-nav-inset: 24px;
+}
+
+html[data-eck-final] #chatView.is-empty:not(.is-contact, .has-task-questionnaire) > .flow-header :is(.flow-control, h1) {
+  top: var(--eck-compose-nav-inset);
+}
+
+html[data-eck-final] #chatView.is-empty:not(.is-contact, .has-task-questionnaire) #chatBack {
+  left: var(--eck-compose-nav-inset);
+}
+
+html[data-eck-final] #chatView.is-empty:not(.is-contact, .has-task-questionnaire) #chatClose {
+  right: var(--eck-compose-nav-inset);
+}
+
+html[data-eck-final] #chatView.is-empty:not(.is-contact, .has-task-questionnaire) .nav-threads {
+  right: calc(var(--eck-compose-nav-inset) + 54px);
+}
+
+html[data-eck-final] #chatView.is-empty:not(.is-contact, .has-task-questionnaire) #chatClose img {
+  content: url('assets/figma/final-eck/close.svg');
+}
+
+html[data-eck-final][data-eck-variant='mvp'][data-eck-display='buttons'] #chatView.is-empty:not(.is-contact, .has-task-questionnaire) .nav-threads img {
+  content: url('assets/figma/final-eck/mvp-button-chat.svg');
+}
+
+html[data-eck-final][data-eck-variant='target'] #chatView.is-empty:not(.is-contact, .has-task-questionnaire) .nav-threads img {
+  content: url('assets/figma/final-eck/chat-message.svg');
+}
+
+html[data-eck-final][data-eck-variant='mvp'] .final-eck .final-eck-hero-art {
+  background-color: #fff;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  background-size: 100% var(--final-eck-home-hero-height);
+}
+
+.final-eck-card-light {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+}
+
+html[data-eck-final][data-eck-variant='mvp'] .final-eck .final-eck-greeting {
+  top: 252px;
+}
+
+html[data-eck-final][data-eck-variant='mvp'][data-eck-stories='off'] .final-eck .final-eck-greeting {
+  inset-block: auto 198px;
+}
+
+html[data-eck-final] :is(.final-eck, .final-eck-focus) .final-eck-chips {
+  inset-inline: 0;
+  overflow: clip;
+  clip-path: inset(0);
+}
+
+html[data-eck-final] .final-eck-chip-scroll {
+  padding-inline: 16px 20px;
+  scroll-padding-inline: 16px 20px;
+  user-select: none;
+}
+
+html[data-eck-final] :is(.final-eck, .final-eck-focus) button.final-eck-chip {
+  background: linear-gradient(rgb(255 255 255 / 76%), rgb(255 255 255 / 88%));
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html[data-eck-final] .final-eck-chip-scroll[data-dragging],
+html[data-eck-final] .final-eck-chip-scroll[data-dragging] .final-eck-chip {
+  cursor: grabbing;
+}
+
+html[data-eck-final][data-eck-variant='mvp'] .final-eck .final-eck-chips {
+  inset-block: auto 134px;
+}
+
+html[data-eck-final] #stage.is-eck-prompt-from-home #mainLayer {
+  visibility: visible;
+  opacity: 1;
+}
+
+html[data-eck-final] #stage.is-eck-prompt-from-home .final-eck,
+html[data-eck-final] #stage.is-eck-prompt-motion:not(.is-eck-prompt-from-home) #chatView.is-active .final-eck-focus {
+  display: block;
+}
+
+#stage.is-eck-prompt-motion {
+  pointer-events: none;
+}
+
+html[data-eck-final] #stage.is-eck-prompt-motion #chatScroll {
+  transition: none;
+}
+
+:is(.eck-prompt-flight, .eck-composer-flight) {
+  position: absolute;
+  inset: 0 auto auto 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.eck-prompt-flight {
+  z-index: 321;
+  display: grid;
+  align-items: center;
+}
+
+.eck-composer-flight {
+  z-index: 320;
+}
+
+.eck-prompt-flight span {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+html[data-eck-final] #chatView.is-empty .hub-compose-note {
+  bottom: calc(var(--keyboard-height, 333px) + 8px);
+  color: #fff;
+}
+
+html[data-eck-final] #stage.has-hub-suggestions .final-eck-focus :is(.final-eck-greeting, .final-eck-chips) {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.final-eck-mvp-stories {
+  position: absolute;
+  inset: 70px 1px auto;
+  display: flex;
+  gap: 4px;
+  height: 164px;
+  margin: 0;
+  padding: 16px 20px;
+  overflow: auto hidden;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+  list-style: none;
+  user-select: none;
+}
+
+.final-eck-mvp-stories::-webkit-scrollbar {
+  display: none;
+}
+
+.final-eck-mvp-stories[hidden],
+.final-eck-mvp-sections[hidden] {
+  display: none;
+}
+
+.final-eck-mvp-story {
+  flex: 0 0 110px;
+  height: 132px;
+  padding: 3px;
+  border-radius: 25px;
+  background: #a6201e;
+}
+
+.final-eck-mvp-story:nth-child(3) {
+  background: #841f02;
+}
+
+.final-eck-mvp-story-cover {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 2px solid rgb(255 255 255 / 86%);
+  border-radius: 21px;
+}
+
+.final-eck-mvp-story-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.final-eck-mvp-story-cover .final-eck-mvp-story-illustration {
+  position: absolute;
+  inset: 78px 0 auto;
+  height: 60px;
+  object-fit: fill;
+}
+
+.final-eck-mvp-story-caption {
+  position: absolute;
+  inset: 12px 10px auto 12px;
+  color: #fff;
+  font: 600 11px/14px -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+
+.final-eck-mvp-sections {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.final-eck-mvp-panel {
+  min-width: 0;
+  padding: 20px;
+  border-radius: 32px;
+  background: #fff;
+}
+
+html[data-eck-final][data-eck-variant='mvp']:not([data-eck-simplified]) .final-eck {
+  padding-bottom: 0;
+}
+
+html[data-eck-final][data-eck-variant='mvp'][data-eck-display='buttons'] #eck-mvp-chats,
+html[data-eck-final][data-eck-variant='mvp'][data-eck-display='list']
+  .final-eck-mvp-panel[aria-labelledby='eck-mvp-letters-title'] {
+  padding-bottom: calc(20px + var(--final-eck-dock-reserve));
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+html:not([data-eck-simplified]) .eck-mvp-simple-link,
+html[data-eck-simplified] .final-eck-mvp-panel:is(.final-eck-mvp-managers, [aria-labelledby='eck-mvp-letters-title']) {
+  display: none;
+}
+
+html[data-eck-simplified] .final-eck button.eck-mvp-simple-link {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 20px;
+  border-radius: 32px;
+  background: #fff;
+  text-align: left;
+}
+
+.final-eck-mvp-support {
+  padding-bottom: 22px;
+}
+
+.final-eck-mvp-panel-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 28px;
+}
+
+.final-eck .final-eck-mvp-panel-title button {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font: inherit;
+}
+
+.final-eck-mvp-panel-title img {
+  width: 18px;
+  height: 18px;
+}
+
+html[data-eck-final][data-eck-variant='mvp'][data-eck-display='buttons'] #eck-mvp-chats {
+  scroll-margin-top: 16px;
+}
+
+html[data-eck-final][data-eck-variant='mvp'][data-eck-display='buttons'] #eck-mvp-chats-title {
+  font-size: 19px;
+  line-height: 24px;
+  letter-spacing: .18px;
+}
+
+.final-eck-mvp-rows {
+  display: grid;
+  gap: 24px;
+  margin-top: 20px;
+}
+
+.final-eck-mvp-rows[data-eck-mvp-chat-rows] {
+  row-gap: 20px;
+}
+
+html[data-eck-final] .final-eck-mvp-managers {
+  padding: 0 20px;
+}
+
+/* The first manager row contributes the remaining 12px of the 20px gap. */
+html[data-eck-final] .final-eck-mvp-managers .final-eck-mvp-panel-title button {
+  padding: 20px 0 8px;
+}
+
+.final-eck-mvp-managers .final-eck-mvp-rows {
+  gap: 0;
+  margin-top: 0;
+}
+
+html[data-eck-final] .final-eck-mvp-managers .eck-mvp-row {
+  padding-block: 12px;
+  line-height: 24px;
+}
+
+html[data-eck-final] .final-eck-mvp-managers .eck-mvp-row:last-child {
+  padding-bottom: 20px;
+}
+
+html[data-eck-final][data-eck-variant='mvp'][data-eck-display='buttons'] #eck-mvp-chats .eck-mvp-row-preview {
+  color: rgb(4 4 19 / 55%);
+}
+
+.final-eck-mvp-support .final-eck-mvp-rows {
+  margin-top: 0;
+}
+
+html[data-eck-final][data-eck-variant='mvp'] :is(.final-eck-mvp-rows, .eck-mvp-simple-link) .eck-mvp-row-icon {
+  position: relative;
+  background: #f2f3f5;
+}
+
+html[data-eck-final][data-eck-variant='mvp'] :is(.final-eck-mvp-managers, .eck-mvp-manager-directory) .eck-mvp-row-icon {
+  overflow: hidden;
+}
+
+html[data-eck-final][data-eck-variant='mvp'] :is(.final-eck-mvp-managers, .eck-mvp-manager-directory) .eck-mvp-row-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+html[data-eck-final][data-eck-variant='mvp'] [data-eck-mvp-chat-rows] .eck-mvp-row[data-contact-chat='support'] {
+  margin-bottom: -8px;
+}
+
+html[data-eck-final][data-eck-variant='mvp'] [data-eck-mvp-chat-rows] .eck-mvp-row[data-contact-chat='support']:has(+ [data-ai-thread]) {
+  margin-bottom: -20px;
+}
+
+html[data-eck-final][data-eck-variant='mvp'] [data-eck-mvp-chat-rows] .eck-mvp-row-pin {
+  width: 16px;
+  height: 16px;
+  opacity: .5;
+}
+
+.final-eck-mvp-letters {
+  gap: 32px;
+}
+
+html[data-eck-final][data-eck-variant='mvp'] .final-eck-mvp-letters .eck-mvp-row:not([data-open-letters]) {
+  cursor: default;
+}
+
+.final-eck-mvp-call {
+  text-decoration: none;
+}
+
+.eck-mvp-call-alert {
+  width: min(270px, calc(100% - 48px));
+  max-width: none;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgb(245 245 249 / 98%);
+  color: #111;
+  font: 400 17px/1.3 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  text-align: center;
+}
+
+.eck-mvp-call-alert::backdrop {
+  background: rgb(0 0 0 / 38%);
+}
+
+.eck-mvp-call-alert h2 {
+  margin: 0;
+  padding: 20px 16px 4px;
+  font: 600 17px/1.3 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+
+.eck-mvp-call-alert p {
+  margin: 0;
+  padding: 0 12px 18px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.eck-mvp-call-alert form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0;
+  border-top: 1px solid rgb(60 60 67 / 22%);
+}
+
+.eck-mvp-call-alert button {
+  min-height: 44px;
+  padding: 8px;
+  border: 0;
+  background: none;
+  color: #007aff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.eck-mvp-call-alert button + button {
+  border-inline-start: 1px solid rgb(60 60 67 / 22%);
+  font-weight: 600;
+}
+
+.eck-mvp-call-alert button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+
+.final-eck-mvp-mail-count {
+  position: absolute;
+  inset: -7px -17px auto auto;
+  min-width: 24px;
+  padding: 2px 6px;
+  border: 2px solid #fff;
+  border-radius: 12px;
+  background: #fa4337;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+  text-align: center;
+}
+
+:is(.final-eck-mvp-dock, .eck-mvp-home-bottom) {
+  --eck-dock-duration: 160ms;
+  --eck-dock-easing: cubic-bezier(.22, .8, .26, 1);
+}
+
+.final-eck-mvp-dock {
+  appearance: none;
+  position: absolute;
+  z-index: 12;
+  inset: auto 16px 42px;
+  display: block;
+  height: 54px;
+  padding: 0;
+  border: 0;
+  border-radius: 23px;
+  background: white;
+  box-shadow: 0 4px 22px rgb(137 59 107 / 24%);
+  color: #9d9fad;
+  font: 400 17px / 24px var(--font-family);
+  text-align: left;
+  letter-spacing: var(--ls-regular-17);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(34px);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.final-eck-mvp-dock[hidden] {
+  display: none;
+}
+
+.final-eck-mvp-dock[data-visible] {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .eck-mvp-home-bottom:has(+ .final-eck-mvp-dock[data-scroll-transition]) {
+    transition: opacity var(--eck-dock-duration) var(--eck-dock-easing);
+  }
+
+  .final-eck-mvp-dock[data-scroll-transition] {
+    transition: transform var(--eck-dock-duration) var(--eck-dock-easing),
+      opacity var(--eck-dock-duration) var(--eck-dock-easing),
+      visibility 0s var(--eck-dock-duration);
+  }
+
+  .final-eck-mvp-dock[data-scroll-transition][data-visible] {
+    transition-delay: 0s;
+  }
+}
+
+.final-eck-mvp-dock > span:not([aria-hidden]) {
+  position: absolute;
+  inset-block-start: 15px;
+  inset-inline-start: 48px;
+}
+
+.final-eck-mvp-dock img {
+  position: absolute;
+  inset: auto auto 15px 12px;
+  display: block;
+  rotate: var(--final-eck-clip-angle, 0deg);
+  width: 24px;
+  height: 24px;
+}
+
+/* Keep the rounded edge and the contents on the same moving surface. */
+html[data-eck-final] #stage.is-dashboard-chat.is-subview:has(#chatView.is-empty.is-active) #spotlightShell {
+  clip-path: inset(var(--final-eck-sheet-edge) 0 0 round 38px 38px 0 0);
+}
+
+html[data-eck-final] #stage.is-dashboard-chat.is-input-entering #iosKeyboard {
+  transition: none;
+}

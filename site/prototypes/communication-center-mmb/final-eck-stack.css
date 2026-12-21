@@ -1,0 +1,193 @@
+.eck-stack {
+  --stack-progress: 0;
+  --fold: calc(1 - var(--stack-progress));
+  position: relative;
+  isolation: isolate;
+  height: 220px;
+  margin-top: 8px;
+  color: #101012;
+  overflow-anchor: none;
+}
+
+html[data-eck-variant="target"]:not([data-eck-assistant-list]) .final-eck {
+  overflow-anchor: none;
+}
+
+.eck-stack-card {
+  cursor: pointer;
+  --inset: 0px;
+  --outline-radius: calc(32px - 8px * var(--fold));
+  --outline-pink: #fae9f2;
+  position: absolute;
+  inset-inline: 0;
+  z-index: 3;
+  overflow: hidden;
+  border-radius: 32px;
+  background: white;
+  clip-path: inset(0 calc(var(--inset) * var(--fold)) round var(--outline-radius));
+}
+
+.eck-stack-card:first-child {
+  --outline-radius: 32px;
+  --outline-pink: #f7e2ed;
+  clip-path: none;
+}
+
+.eck-stack-card:nth-child(2) {
+  --inset: 16px;
+  --folded-opacity: .75;
+  z-index: 2;
+}
+
+.eck-stack-card:nth-child(3) {
+  --inset: 36px;
+  --folded-opacity: .52;
+  z-index: 1;
+}
+
+.eck-stack-card:not(:first-child) {
+  background-color: rgb(255 255 255 / calc(1 - (1 - var(--folded-opacity)) * var(--fold)));
+}
+
+.eck-stack-card::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0 calc(var(--inset) * var(--fold));
+  padding: 1px;
+  border-radius: var(--outline-radius);
+  background: linear-gradient(white, var(--outline-pink));
+  -webkit-mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+  mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: var(--fold);
+  pointer-events: none;
+  content: '';
+}
+
+.eck-stack-card:not(:first-child) > * {
+  opacity: var(--stack-progress);
+}
+
+.eck-stack-face {
+  position: relative;
+  isolation: isolate;
+  z-index: 1;
+  min-height: calc(172px * var(--fold));
+  padding: calc(20px - 4px * var(--fold)) calc(20px - 4px * var(--fold))
+    calc(21px * var(--fold)) calc(20px + 5px * var(--fold));
+}
+
+.eck-stack-card:first-child .eck-stack-face::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: '';
+  border-radius: 32px;
+  background: url('assets/figma/final-eck/card-glow.png') top / 100% 100% no-repeat;
+  opacity: var(--fold);
+  pointer-events: none;
+}
+
+.eck-stack-value {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: max-content;
+  height: 50px;
+  margin-bottom: 10px;
+  font-size: 39px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -.5px;
+  font-variant-numeric: lining-nums;
+}
+
+.eck-stack-card:first-child .eck-stack-value {
+  height: calc(50px + 22px * var(--fold));
+  font-size: calc(39px + 4px * var(--fold));
+}
+
+.eck-stack-counter-digits {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.eck-stack[data-revenue-entry-pending] .eck-stack-counter {
+  visibility: hidden;
+}
+
+.eck-stack-counter-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.eck-stack-graph {
+  position: absolute;
+  inset: calc(16px + 10px * var(--fold)) 16px auto auto;
+  width: clamp(0px, 100% - 249px, 165px);
+  height: 51px;
+  object-fit: fill;
+  opacity: var(--fold);
+  clip-path: inset(0 calc((1 - var(--revenue-progress, 1)) * 100%) 0 0);
+}
+
+.eck-stack-face h2 {
+  margin: 0;
+  padding: 0 0 6px;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: .1px;
+}
+
+.final-eck button.eck-stack-news {
+  text-align: left;
+  letter-spacing: inherit;
+}
+
+.eck-stack-news::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border-radius: 32px;
+  content: '';
+}
+
+.eck-stack-face p {
+  margin: 0;
+  color: rgb(4 4 19 / 55%);
+  font-size: 17px;
+  line-height: 24px;
+  letter-spacing: var(--ls-regular-17);
+}
+
+.eck-stack-actions {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  padding: 12px 20px 20px;
+  opacity: var(--stack-progress);
+}
+
+.final-eck button.eck-stack-action {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  border-radius: 8px;
+  text-align: left;
+  font-size: 17px;
+  line-height: 24px;
+  letter-spacing: var(--ls-regular-17);
+}
+
+.eck-stack-action img {
+  flex: none;
+  width: 28px;
+  height: 24px;
+  object-fit: contain;
+}

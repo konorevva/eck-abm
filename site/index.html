@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Альфа-Интеллект</title>
+  <style>
+    @font-face { font-family: Alfa; src: url('./prototypes/communication-center-mmb/fonts/alfa-interface-sans_regular.woff2'); font-display: swap }
+    @font-face { font-family: Alfa; src: url('./prototypes/communication-center-mmb/fonts/alfa-interface-sans_medium.woff2'); font-weight: 500; font-display: swap }
+    * { box-sizing: border-box }
+    :root { color-scheme: light; font: 16px/1.45 Alfa, system-ui, sans-serif; color: #25232b; background: #f6f7fb }
+    body {
+      margin: 0; min-height: 100svh; display: grid; justify-items: center; align-items: start;
+      padding: max(38px,calc(50svh - 295px),env(safe-area-inset-top)) max(22px,env(safe-area-inset-right))
+               max(36px,env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left));
+    }
+    .ambient {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(ellipse 210px 175px at 50% 22%, #fff9, transparent),
+        radial-gradient(ellipse 370px 320px at calc(50% + 150px) 20%, #ffb8c680, transparent),
+        radial-gradient(ellipse 400px 360px at calc(50% - 110px) 28%, #b5b5ff80, transparent);
+    }
+    main { width: min(100%, 400px); min-width: 0 }
+    h1 { display: flex; align-items: center; gap: 10px; margin: 0 0 20px; font-size: 18px; line-height: 1.5; font-weight: 500; letter-spacing: -.02em }
+    .star { filter: brightness(0); display: block; width: 28px; height: 28px }
+    nav { display: grid; gap: 10px }
+    a {
+      display: flex; align-items: center; justify-content: space-between; padding: 0 18px; min-height: 58px;
+      color: inherit; font-size: 17px; text-decoration: none; letter-spacing: -.02em;
+      background: #ffffff80; border: 1px solid #ffffffaa; border-radius: 18px;
+      box-shadow: 0 4px 12px #45387105; transition: background .18s;
+    }
+    a svg { width: 18px; height: 18px; color: #565768 }
+    a:is(:hover,:active) { background: #ffffffbd }
+    section { margin-top: 36px; padding-top: 24px; border-top: 1px solid #292b5014 }
+    header { display: grid; gap: 14px }
+    header p { margin: 0 0 2px; font-size: 15px; line-height: 1.45; color: #625d6c; text-wrap: pretty }
+    .segments { display: flex; width: 100%; background: #4d50700d; border-radius: 22px; padding: 3px }
+    button {
+      -webkit-tap-highlight-color: transparent; flex: 1; font: inherit; font-size: 14px; color: #616275;
+      background: transparent; border-radius: 20px; border: none; min-height: 36px; padding: 0 14px; cursor: pointer;
+    }
+    button[aria-pressed=true] { color: inherit; background: #fff; box-shadow: 0 1px 4px #25253b0f }
+    :focus-visible { outline: 2px solid #5b53aa; outline-offset: 2px }
+    ol { margin: 24px 0 0; padding: 0; counter-reset: step; font-size: 15px; color: #625d6c; line-height: 1.5 }
+    li { display: flex; align-items: baseline; gap: 12px; counter-increment: step; text-wrap: pretty }
+    li + li { margin-top: 16px }
+    li::before { content: counter(step); flex: 0 0 22px; font-size: 13px; color: #67687b; line-height: 22px; text-align: center; border: 1px solid #58597c2b; border-radius: 50% }
+    @media (max-width: 360px) {
+      button { font-size: 13px; padding: 0 10px }
+      a { padding: 0 14px; font-size: 16px }
+    }
+    @media (max-height: 670px) {
+      section { margin-top: 32px; padding-top: 18px }
+      ol { margin-top: 18px }
+    }
+  </style>
+
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/alpha-star-192.png">
+<script src="/install.js" defer></script>
+<meta name="apple-mobile-web-app-title" content="Альфа-Интеллект">
+<link rel="manifest" href="/home.webmanifest">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <main>
+    <h1><img class="star" src="./prototypes/communication-center-mmb/assets/figma/final-eck/greeting-star.svg" alt="" width="28" height="28">Альфа-Интеллект</h1>
+    <nav aria-label="Версия прототипа">
+      <a href="./prototypes/communication-center-mmb/embed.html?view=final-eck&amp;update=3&amp;presentation=phone&amp;content=mvp&amp;display=buttons&amp;stories=on&amp;threads=on&amp;assistant=off">MVP<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+      <a href="./prototypes/communication-center-mmb/embed.html?view=final-eck&amp;update=3&amp;presentation=phone&amp;content=target&amp;display=buttons&amp;stories=off&amp;threads=on&amp;assistant=off">Целевая<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+    </nav>
+    <section aria-label="Установка на телефон">
+      <header>
+        <p>Для полного погружения установите Альфа‑Интеллект на телефон.</p>
+        <div class="segments" role="group" aria-label="Устройство">
+          <button aria-pressed="true" aria-controls="iphone">iPhone</button>
+          <button aria-pressed="false" aria-controls="android">Android</button>
+        </div>
+      </header>
+      <ol id="iphone">
+        <li><span>Откройте эту страницу в Safari.</span></li>
+        <li><span>Нажмите «Поделиться» и выберите «На экран Домой».</span></li>
+        <li><span>Если есть пункт «Открывать как веб‑приложение», включите его. Нажмите «Добавить».</span></li>
+      </ol>
+      <ol id="android" hidden>
+        <li><span>Откройте эту страницу в Chrome.</span></li>
+        <li><span>В меню ⋮ рядом с адресной строкой выберите «Установить и создать ярлык».</span></li>
+        <li><span>Нажмите «Установить» и подтвердите установку.</span></li>
+      </ol>
+    </section>
+  </main>
+  <script>
+    const devices = document.querySelectorAll('.segments button');
+    function selectDevice(id) {
+      for (const button of devices) {
+        const panel = document.getElementById(button.getAttribute('aria-controls'));
+        button.setAttribute('aria-pressed', panel.id === id);
+        panel.hidden = panel.id !== id;
+      }
+    }
+    for (const button of devices) {
+      button.addEventListener('click', () => selectDevice(button.getAttribute('aria-controls')));
+    }
+    if (/Android/i.test(navigator.userAgent)) selectDevice('android');
+  </script>
+</body>
+</html>

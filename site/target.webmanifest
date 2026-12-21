@@ -1,0 +1,25 @@
+{
+  "id": "/eck-target",
+  "name": "ЕЦК Целевая",
+  "short_name": "ЕЦК Целевая",
+  "lang": "ru",
+  "start_url": "/prototypes/communication-center-mmb/embed.html?view=final-eck&update=3&presentation=phone&content=target&display=buttons&stories=off&threads=on&assistant=off",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f2f3f5",
+  "theme_color": "#f2f3f5",
+  "icons": [
+    {
+      "src": "/alpha-star-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/alpha-star-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

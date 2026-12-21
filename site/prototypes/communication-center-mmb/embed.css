@@ -1,0 +1,14 @@
+/* Embedding-only adaptation; original source files are unchanged. */
+html,body{background:var(--page-bg)}
+.stage-wrap{display:block;inset:0}
+.stage{position:absolute;top:0;left:0;width:393px;height:var(--embed-height,852px);border-radius:0;box-shadow:none;transform-origin:0 0}
+.native-keyboard .stage{transform-origin:0 0}
+.viewport,.sheet,.sheet-list{height:var(--embed-height,852px)}
+/* Keep focus/scrollIntoView from scrolling the fixed canvas; #scroller owns sheet scrolling. */
+.viewport{overflow:clip}
+.entry-scroll{position:absolute;inset:0;overflow-x:hidden;overflow-y:auto;padding-bottom:110px;scrollbar-width:none;overscroll-behavior:contain}
+.entry-scroll::-webkit-scrollbar{display:none}
+.entry-tabbar,.entry-spotlight{z-index:3}
+.boss-dashboard .entry-scroll{bottom:95px;padding-bottom:0}
+.boss-image-crop{height:757px;overflow:hidden}
+.boss-tabbar{background:#1c1c1e url('assets/figma/boss-dashboard.png') left bottom / 393px 852px no-repeat}

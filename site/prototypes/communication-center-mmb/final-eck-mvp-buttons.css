@@ -1,0 +1,58 @@
+.final-eck-shortcuts.final-eck-mvp-buttons {
+  grid-template-columns: minmax(0, 73fr) 1px minmax(0, 77fr) 1px minmax(0, 63fr) 1px minmax(0, 63fr);
+  align-items: center;
+  gap: clamp(3px, 2.8vw, 11px);
+  margin: 0;
+  padding: 20px 16px;
+}
+
+.final-eck-mvp-buttons[hidden] {
+  display: none;
+}
+
+.final-eck-shortcuts[data-eck-target-buttons] {
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr) 1px minmax(0, 1fr);
+  margin-top: 8px;
+}
+
+.final-eck-mvp-buttons button {
+  min-width: 0;
+  min-height: 60px;
+  grid-template-rows: 24px 20px;
+  gap: 8px;
+  padding: 0;
+  letter-spacing: .06px;
+}
+
+.final-eck-mvp-button-divider {
+  height: 50.5px;
+  background: linear-gradient(to bottom, transparent, rgb(47 105 156 / .3) 50%, transparent);
+}
+
+.hub-call-overlay[data-eck-call-sheet] .hub-call-sheet {
+  padding-top: 0;
+}
+
+.hub-call-overlay[data-eck-call-sheet] .hub-call-sheet header {
+  padding-top: 20px;
+}
+
+.hub-call-overlay[data-eck-call-sheet] .hub-call-close {
+  top: 10px;
+  right: -10px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hub-call-overlay[data-eck-call-sheet]:not(.is-closing) .hub-call-sheet:not(.is-dragging) {
+    animation: eck-mvp-call-rise 280ms cubic-bezier(.22,.76,.2,1) backwards;
+  }
+
+  html[data-eck-final][data-eck-variant='target'] .hub-call-overlay[data-eck-call-sheet]:not(.is-closing) .hub-call-sheet:not(.is-dragging) {
+    animation-duration: var(--final-eck-sheet-duration);
+  }
+}
+
+@keyframes eck-mvp-call-rise {
+  from { transform: translateY(calc(100% + 44px)); }
+  to { transform: translateY(0); }
+}

@@ -1,0 +1,1878 @@
+html[data-eck-final] {
+  --final-eck-sheet: #f4f6fa;
+  --final-eck-home-hero-height: 422px;
+  --final-eck-composer-inline-start: 18px;
+  --final-eck-hero-surface: linear-gradient(180deg, #fff, #f2f3f5 50%);
+  --final-eck-ink: #212124;
+  --final-eck-secondary: #75757d;
+  --final-eck-red: #ef3124;
+  --final-eck-pink: #f859c5;
+  --final-eck-control-fill: linear-gradient(#f9f9fa, #fcfcfc 55%, #fff);
+  --final-eck-control-shadow: inset 0 0 0 .5px #0002, 0 7px 18px #21212406;
+  --final-eck-send-fill: linear-gradient(154deg, #f0291c 30%, #f859c5 85%);
+  --final-eck-send-shadow: inset 0 -4px 9px #ffb9f270;
+  --final-eck-empty-send-fill: #f3d3e3;
+  --final-eck-clip-angle: 8deg;
+  --final-eck-clip-offset: -2px;
+  --final-eck-rim-fill: linear-gradient(90deg,
+    color-mix(in srgb, var(--final-eck-pink) 32%, #fff) 9%,
+    color-mix(in srgb, #f64d94 25%, #fff) 56%,
+    color-mix(in srgb, var(--final-eck-red) 20%, #fff) 91%);
+  --final-eck-rim-shadow: 0 4px 14px color-mix(in srgb, var(--final-eck-pink) 13%, transparent);
+}
+
+html[data-eck-final] #stage {
+  --final-eck-sheet-duration: 270ms;
+  --final-eck-sheet-easing: cubic-bezier(.22, .76, .2, 1);
+  --final-eck-keyboard-duration: 255ms;
+  --final-eck-keyboard-easing: cubic-bezier(.32, .72, 0, 1);
+}
+
+html[data-eck-final][data-eck-variant='target'] #stage {
+  --final-eck-sheet-duration: 235ms;
+  --final-eck-keyboard-duration: 245ms;
+  --final-eck-keyboard-easing: cubic-bezier(.25, .7, .25, 1);
+}
+
+html[data-eck-final] #stage:not(.is-spotlight) {
+  --final-eck-sheet-duration: 220ms;
+  --final-eck-sheet-easing: cubic-bezier(.32, 0, .67, .38);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-eck-final] #stage.is-spotlight:not(.is-subview) {
+    --final-eck-sheet-duration: 310ms;
+    --final-eck-sheet-easing: cubic-bezier(.23, .12, .2, 1);
+  }
+}
+
+html[data-eck-final] #iosKeyboard {
+  transition: transform var(--final-eck-keyboard-duration) var(--final-eck-keyboard-easing),
+    visibility 0s var(--final-eck-keyboard-duration);
+}
+
+html[data-eck-final] .ios-keyboard {
+  --keyboard-glass: rgb(225 226 232 / 33%);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  backdrop-filter: blur(20px) saturate(1.2);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  html[data-eck-final] .ios-keyboard {
+    --keyboard-glass: #e1e2e8;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+html[data-eck-final] .has-keyboard #iosKeyboard {
+  transition-delay: 0s;
+}
+
+html[data-eck-final] #chatView:not(.has-task-questionnaire) :is(.chat-scroll, #contactComposer) {
+  transition: bottom var(--final-eck-keyboard-duration) var(--final-eck-keyboard-easing);
+}
+
+html[data-eck-final] #chatView:not(.has-task-questionnaire) #assistantComposer.ai-input {
+  transition-duration: var(--final-eck-keyboard-duration);
+}
+
+html[data-eck-final] #stage.is-eck-history-handoff #chatView :is(#assistantComposer, #chatScroll) {
+  transition: none;
+}
+
+@property --eck-focus-lift-progress {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+
+html[data-eck-final] #stage.is-eck-focus-lift #chatView #assistantComposer {
+  transition: none;
+}
+
+/* The light and the input's lower edge use the same animated progress. */
+#chatView[data-eck-shared-lift] {
+  --eck-focus-lift-remaining: calc(1 - var(--eck-focus-lift-progress));
+}
+
+#chatView[data-eck-shared-lift] #assistantComposer {
+  translate: calc(var(--eck-lift-x) * var(--eck-focus-lift-remaining))
+    calc((var(--eck-lift-bottom) - var(--eck-lift-height)) * var(--eck-focus-lift-remaining));
+  height: calc(var(--composer-height) + var(--eck-lift-height) * var(--eck-focus-lift-remaining)) !important;
+}
+
+#chatView[data-eck-shared-lift] .final-eck-focus .final-eck-hero-art {
+  translate: calc(var(--eck-lift-art-x) * var(--eck-focus-lift-remaining))
+    calc(var(--eck-lift-art-y) * var(--eck-focus-lift-remaining));
+}
+
+#chatView[data-eck-shared-lift] .final-eck-focus .final-eck-glow {
+  translate: 0 calc((var(--eck-lift-bottom) - var(--eck-lift-art-y)) * var(--eck-focus-lift-remaining));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-eck-final] #stage,
+  html[data-eck-final][data-eck-variant='target'] #stage,
+  html[data-eck-final] #stage:not(.is-spotlight) {
+    --final-eck-sheet-duration: .01ms;
+  }
+
+  html[data-eck-final] #stage,
+  html[data-eck-final][data-eck-variant='target'] #stage {
+    --final-eck-keyboard-duration: .01ms;
+  }
+}
+
+/* Keep the original landing geometry available to the shared composer and navigation. */
+html[data-eck-final] #stage:is(:not(.is-subview), .is-eck-focus-opening, .is-eck-thread-pushing, .is-eck-pulling, .is-eck-thread-pulling) :is(
+  #mainLayer > :not(.final-eck), #mainLayer > :not(.final-eck) *,
+  #spotlightShell > .upper, #spotlightShell > .upper *, #field, #field *, #composerGlow
+) {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+html[data-eck-final] #stage {
+  --final-eck-sheet-edge: 71px;
+}
+
+html[data-eck-final] #stage .hub-sheet-viewport {
+  clip-path: inset(calc(var(--final-eck-sheet-edge) - var(--final-eck-stack-depth, 0px)) 0 0 round 38px 38px 0 0);
+}
+
+html[data-eck-final][data-eck-variant='mvp'] #stage.is-spotlight:has(
+  #directoryView[data-eck-bank-sheet].is-active,
+  #chatView.is-active.is-contact
+) {
+  --final-eck-stack-depth: 10px;
+  --final-eck-stack-plate: '';
+  --final-eck-subview-background: transparent;
+}
+
+html[data-eck-final][data-eck-variant='mvp'] #stage.is-eck-stacking {
+  --final-eck-stack-depth: 10px;
+  --final-eck-stack-plate: none;
+  --final-eck-subview-background: transparent;
+}
+
+html[data-eck-final][data-eck-variant='mvp'] #stage .hub-sheet-viewport::before {
+  position: absolute;
+  inset: calc(var(--final-eck-sheet-edge) - var(--final-eck-stack-depth, 0px)) 3% auto;
+  height: 58px;
+  border-radius: 35px 35px 0 0;
+  background: linear-gradient(#e7e8ea, #e5e6e7 12px);
+  content: var(--final-eck-stack-plate, none);
+}
+
+html[data-eck-final][data-eck-variant='mvp'] #stage.is-subview #spotlightShell {
+  background: var(--final-eck-subview-background, #edeef0);
+}
+
+html[data-eck-final][data-eck-variant='mvp'] :is(
+  #directoryView[data-eck-bank-sheet], #chatView.is-contact
+).is-active {
+  clip-path: inset(0 round 38px 38px 0 0);
+}
+
+html[data-eck-final] #stage #spotlightShell {
+  transition: transform var(--final-eck-sheet-duration) var(--final-eck-sheet-easing),
+    visibility 0s var(--final-eck-sheet-duration);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-eck-final] #stage #spotlightShell {
+    transition: none;
+  }
+}
+
+html[data-eck-final] #stage:not(.is-spotlight) #spotlightShell {
+  transform: translate3d(0, calc(100% - var(--final-eck-sheet-edge)), 0);
+}
+
+html[data-eck-final] #stage.is-spotlight #spotlightShell {
+  transition-delay: 0s;
+}
+
+html[data-eck-final] #stage:is(:not(.is-subview), :has(#chatView.is-active.is-empty:not(.is-contact, .has-task-questionnaire))) #spotlightShell,
+html[data-eck-final][data-eck-variant='mvp'] #stage #spotlightShell {
+  clip-path: none;
+}
+
+html[data-eck-final] #stage.is-subview .final-eck {
+  display: none;
+}
+
+html[data-eck-final][data-eck-variant='target'] #stage.is-eck-thread-pushing #mainLayer {
+  visibility: visible;
+}
+
+html[data-eck-final][data-eck-variant='target'] #stage.is-eck-thread-pushing .final-eck {
+  display: block;
+}
+
+html[data-eck-final][data-eck-variant='mvp'] #chatView.is-active {
+  top: var(--final-eck-sheet-edge);
+}
+
+html[data-eck-final][data-eck-variant='target'] #stage .flow-view {
+  top: var(--final-eck-sheet-edge);
+}
+
+html[data-eck-final][data-eck-variant='mvp'] .final-eck > :is(.final-eck-shortcuts, .eck-stack, .eck-assistant, .final-eck-library) {
+  display: none;
+}
+
+html[data-eck-final] #stage.is-subview .final-eck-mvp-dock {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: none;
+}
+
+/* Darken the bank screen behind the moving sheet across the full viewport. */
+html[data-eck-final] #stage .viewport::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 19;
+  background: #000;
+  opacity: 0;
+  transition: opacity var(--final-eck-sheet-duration) var(--final-eck-sheet-easing);
+  pointer-events: none;
+}
+
+html[data-eck-final] #stage.is-spotlight .viewport::after {
+  opacity: .68;
+}
+
+/* The bank dashboard recedes with the sheet. System chrome stays fixed. */
+html[data-eck-final] #stage #entryPoint {
+  transform-origin: 50% 0;
+  transition: transform var(--final-eck-sheet-duration) var(--final-eck-sheet-easing);
+}
+
+html[data-eck-final] #stage.is-spotlight #entryPoint {
+  transform: scale(.94);
+  filter: none;
+}
+
+/* The dashboard artwork already contains a clock and battery. The live
+   bar replaces that strip while remaining above the dimmed bank screen. */
+html[data-eck-final] #stage #entryPoint::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  height: 44px;
+  background: #f2f3f5;
+  pointer-events: none;
+}
+
+/* The live control replaces the input and its shadow in the dashboard artwork. */
+html[data-eck-final]:not([data-theme='dark']) #entryPoint .dashboard-render {
+  mask-image: linear-gradient(to bottom, #000 136px, transparent 137px 209px, #000 210px);
+}
+
+html[data-eck-final] #entrySearch {
+  padding-inline-end: 6px;
+  background: linear-gradient(var(--entry-field), var(--entry-field)) padding-box,
+    var(--final-eck-rim-fill) border-box;
+  box-shadow: var(--final-eck-rim-shadow);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (offset-path: inset(.75px round 25.25px)) and ((mask-composite: exclude) or (-webkit-mask-composite: xor)) {
+    html[data-eck-final] #entrySearch::before {
+      opacity: .3;
+    }
+
+    html[data-eck-final] #entrySearch .final-eck-entry-highlight {
+      display: block;
+      position: absolute;
+      inset: -4px;
+      padding: 1.5px;
+      border-radius: 26px;
+      pointer-events: none;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+    }
+
+    html[data-eck-final] .final-eck-entry-highlight::before,
+    html[data-eck-final] .final-eck-entry-highlight::after {
+      --entry-highlight-distance: 50%;
+      content: '';
+      position: absolute;
+      inset: 0 auto auto 0;
+      width: 76px;
+      height: 26px;
+      background: radial-gradient(ellipse closest-side, #fff 8%, rgb(255 255 255 / 82%) 44%, transparent);
+      offset-path: inset(.75px round 25.25px);
+      animation: final-eck-entry-highlight-sweep 6s linear infinite paused;
+    }
+
+    html[data-eck-final] .final-eck-entry-highlight::after {
+      --entry-highlight-distance: -50%;
+    }
+
+    #stage:not(.is-spotlight) #entryPoint:not([inert]) .final-eck-entry-highlight::before,
+    #stage:not(.is-spotlight) #entryPoint:not([inert]) .final-eck-entry-highlight::after {
+      animation-play-state: running;
+    }
+  }
+}
+
+/* The path starts at the top-left tangent, one quarter turn from the left midpoint. */
+@keyframes final-eck-entry-highlight-sweep {
+  0%, 4% { offset-distance: -40px; }
+  0%, 43%, 100% { opacity: 0; }
+  4%, 37% { opacity: 1; }
+  37%, 100% { offset-distance: calc(var(--entry-highlight-distance) - 40px); }
+}
+
+html[data-eck-final] #stage .status-bar {
+  visibility: visible;
+  color: var(--final-eck-ink);
+  transition: color var(--final-eck-sheet-duration) var(--final-eck-sheet-easing);
+}
+
+html[data-eck-final] #stage.is-spotlight .status-bar {
+  color: #fff;
+}
+
+html[data-eck-final] #stage .status-bar img {
+  filter: brightness(0) invert(0);
+  transition: filter var(--final-eck-sheet-duration) var(--final-eck-sheet-easing);
+}
+
+html[data-eck-final] #stage.is-spotlight .status-bar img {
+  filter: brightness(0) invert(1);
+}
+
+html[data-eck-final] #stage .status-time {
+  top: 18px;
+  left: 30px;
+  width: 80px;
+  font: 600 17px/22px -apple-system, sans-serif;
+  text-align: center;
+}
+
+html[data-eck-final] #stage .status-cellular {
+  inset: 22px auto auto 289px;
+  width: 20.5px;
+  height: 13.5px;
+}
+
+html[data-eck-final] #stage .status-wifi {
+  inset: 22px auto auto 316px;
+  width: 18.5px;
+  height: 13px;
+}
+
+html[data-eck-final] #stage .status-battery {
+  top: 22px;
+  right: 29px;
+  width: 25px;
+  height: 14px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+}
+
+html[data-eck-final] #stage .status-battery::before {
+  content: '80';
+  inset: 0 3px 0 0;
+  border-radius: 2px;
+  background: var(--final-eck-ink);
+  color: #fff;
+  font: 700 12px/12px -apple-system, sans-serif;
+  text-align: center;
+  transition: background-color var(--final-eck-sheet-duration) var(--final-eck-sheet-easing),
+    color var(--final-eck-sheet-duration) var(--final-eck-sheet-easing);
+}
+
+html[data-eck-final] #stage.is-spotlight .status-battery::before {
+  background: #fff;
+  color: var(--final-eck-ink);
+}
+
+html[data-eck-final] #stage.is-spotlight:not(.is-subview) #homeIndicator {
+  z-index: 190;
+  background: var(--final-eck-ink);
+}
+
+.final-eck {
+  --final-eck-top-inset: 8px;
+  --final-eck-side-inset: 8px;
+  --final-eck-controls-inset: 16px;
+  --final-eck-control-size: 44px;
+  --final-eck-controls-height: calc(var(--final-eck-top-inset) + var(--final-eck-controls-inset) + var(--final-eck-control-size));
+  --final-eck-scroll-clearance: calc(var(--final-eck-controls-height) + 12px);
+  --final-eck-segments-top: calc(var(--final-eck-controls-height) + 20px);
+  --final-eck-focus-clearance: var(--final-eck-scroll-clearance);
+  --final-eck-dock-reserve: max(110px, env(safe-area-inset-bottom, 0px) + 92px);
+  position: absolute;
+  inset: var(--final-eck-sheet-edge) 0 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding: 0 var(--final-eck-side-inset) var(--final-eck-dock-reserve);
+  scroll-padding-top: var(--final-eck-focus-clearance);
+  scroll-padding-bottom: 108px;
+  border-radius: 38px 38px 0 0;
+  background: var(--final-eck-sheet);
+  color: var(--final-eck-ink);
+  font: 400 17px/24px var(--font-family);
+}
+
+.final-eck[data-eck-library-pinned] {
+  --final-eck-focus-clearance: var(--final-eck-segments-top);
+}
+
+html[data-eck-final][data-eck-variant='target'] .final-eck {
+  padding-bottom: 0;
+}
+
+:is(.final-eck, .final-eck-focus) button:not(:where(.seg-item)) {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+
+:is(.final-eck, .final-eck-focus) button:focus-visible {
+  outline-offset: -2px;
+}
+
+:is(.final-eck, .final-eck-focus) button:disabled {
+  cursor: default;
+}
+
+:is(.final-eck, .final-eck-focus) img {
+  display: block;
+  flex: none;
+}
+
+.final-eck-hero {
+  --final-eck-hero-top-space: 0px;
+  --final-eck-warm-light: var(--final-eck-red);
+  --final-eck-cool-light: var(--final-eck-pink);
+  position: relative;
+  isolation: isolate;
+  height: calc(var(--final-eck-home-hero-height) + var(--final-eck-hero-top-space));
+  border-radius: 32px;
+}
+
+.final-eck > .final-eck-hero {
+  margin-top: var(--final-eck-top-inset);
+}
+
+html[data-eck-final][data-eck-variant='target'] .final-eck > .final-eck-hero {
+  --final-eck-hero-top-space: calc(445px - var(--final-eck-home-hero-height));
+}
+
+.final-eck-hero-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: inherit;
+  clip-path: inset(0 round 32px);
+  background: var(--final-eck-hero-surface);
+}
+
+.final-eck-hero-content {
+  position: absolute;
+  inset: 0;
+}
+
+@property --final-eck-opening-light-reach {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 0%;
+}
+
+@property --final-eck-opening-light-depth {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 16px;
+}
+
+@property --final-eck-opening-pulse-strength {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.final-eck-opening-filter {
+  position: absolute;
+  pointer-events: none;
+}
+
+.final-eck-opening-light,
+.final-eck-opening-rim,
+.final-eck-opening-optics,
+.final-eck-opening-pulse {
+  position: absolute;
+  inset: 0;
+}
+
+.final-eck-opening-light {
+  /* The same expanding wavefront reveals the rim and carries the light across the card. */
+  --wave-shape: ellipse 100% 118% at 100% 35%;
+  --wave-reach: var(--final-eck-opening-light-reach);
+  z-index: 2;
+  overflow: hidden;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.final-eck-opening-rim {
+  --edge-bloom: calc(var(--final-eck-opening-light-depth) / var(--light-scale, 1));
+  --rim-offset: calc(4px / var(--light-scale, 1));
+  --rim-reveal: radial-gradient(var(--wave-shape), #000 calc(var(--wave-reach) - 16%), transparent var(--wave-reach));
+  background:
+    radial-gradient(ellipse var(--edge-bloom) 57% at calc(100% + var(--rim-offset)) 36%, #72b5eeaa, #93cbe856 42%, transparent),
+    radial-gradient(ellipse 80% var(--edge-bloom) at 72% calc(-1 * var(--rim-offset)), #e582d5a6, #c893eb53 45%, transparent),
+    radial-gradient(ellipse var(--edge-bloom) 76% at calc(-1 * var(--rim-offset)) 49%, #f7a77898, #ffc49848 42%, transparent),
+    radial-gradient(ellipse 78% var(--edge-bloom) at 63% calc(100% + var(--rim-offset)), #af90ec9b, #e2a4ea4f 44%, transparent);
+  -webkit-mask-image: var(--rim-reveal);
+  mask-image: var(--rim-reveal);
+}
+
+.final-eck-opening-pulse {
+  --pulse-reveal: radial-gradient(var(--wave-shape),
+    transparent calc(var(--wave-reach) - 40%),
+    #0004 calc(var(--wave-reach) - 25%),
+    #000a calc(var(--wave-reach) - 14%),
+    #000 calc(var(--wave-reach) - 7%),
+    transparent var(--wave-reach));
+  opacity: var(--final-eck-opening-pulse-strength);
+  background:
+    linear-gradient(90deg, #ffc8ae44, transparent 48%),
+    linear-gradient(166deg, #eea1d863 3%, #c3a4eb69 29%, #7dc3e973 48%, #bea1e764 73%, #f3aad457 100%);
+  -webkit-mask-image: var(--pulse-reveal);
+  mask-image: var(--pulse-reveal);
+}
+
+.final-eck-glow {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: var(--final-eck-home-hero-height);
+  pointer-events: none;
+  filter: blur(36px);
+}
+
+.final-eck-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto -110px calc((100% - 535px) / 2);
+  width: 535px;
+  clip-path: path('M 0 156 Q 72 156 80 124 Q 81 180.99 95.75 221.1875 Q 126.5 305 200 305 H 337 Q 410.5 305 441.25 362.9375 Q 451.5 382.25 457 408 Q 465 408 537 408 V 527 H 0 Z');
+  background:
+    radial-gradient(ellipse 105px 156px at 14% 320px,
+      color-mix(in srgb, var(--final-eck-warm-light) 72%, transparent) 16%, transparent),
+    radial-gradient(ellipse 105px 156px at 86% 320px,
+      color-mix(in srgb, var(--final-eck-red) var(--final-eck-glow-right-accent, 10%), transparent) 16%, transparent),
+    linear-gradient(to bottom, #fff4f9 103px, #ffd9e9 124px, #ff9fc2 145px, #ffb7e7 236px, #f859c5a0 340px, transparent 430px),
+    linear-gradient(90deg, var(--final-eck-warm-light) 14%, #f64d94 36%, #f64d94 64%,
+      var(--final-eck-cool-light) 86%);
+}
+
+@property --final-eck-home-glow-x {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 14%;
+}
+
+@property --final-eck-home-glow-y {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 320px;
+}
+
+@property --final-eck-home-glow-color-mix {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-eck-final] #stage.is-spotlight .final-eck-glow::before {
+    --home-glow-left: color-mix(in srgb, var(--final-eck-warm-light), var(--final-eck-cool-light) var(--final-eck-home-glow-color-mix));
+    --home-glow-right: color-mix(in srgb, var(--final-eck-cool-light), var(--final-eck-warm-light) var(--final-eck-home-glow-color-mix));
+    --home-glow-color: color-mix(in srgb, var(--home-glow-left), var(--home-glow-right) var(--final-eck-home-glow-color-mix));
+    background:
+      radial-gradient(ellipse 105px 156px at var(--final-eck-home-glow-x) var(--final-eck-home-glow-y),
+        color-mix(in srgb, var(--home-glow-color) 72%, transparent) 16%, transparent),
+      linear-gradient(to bottom, #fff4f9 103px, #ffd9e9 124px, #ff9fc2 145px, #ffb7e7 236px, #f859c5a0 340px, transparent 430px),
+      linear-gradient(90deg, var(--home-glow-left) 14%, #f64d94 36%, #f64d94 64%, var(--home-glow-right) 86%);
+  }
+
+  html[data-eck-final] #stage.is-spotlight:has(.final-eck[data-eck-entry-settled]) .final-eck-glow::before {
+    /* The color keeps travelling as the upper edge of the glow dips through the middle. */
+    animation:
+      final-eck-home-glow-shape 12s ease-in-out infinite alternate backwards,
+      final-eck-home-glow-color 12s ease-in-out infinite alternate backwards;
+    animation-delay: 970ms;
+  }
+}
+
+@keyframes final-eck-home-glow-shape {
+  from {
+    --final-eck-home-glow-y: 320px;
+  }
+  50% {
+    --final-eck-home-glow-y: 375px;
+    /* Lift the incoming side while the outgoing side is still raised. */
+    clip-path: path('M 0 260 Q 52 260 80 216 Q 90 235 118 262 Q 154 300 222 300 H 315 Q 383 300 419 262 Q 447 235 457 216 Q 485 260 537 260 V 527 H 0 Z');
+  }
+  to {
+    --final-eck-home-glow-y: 320px;
+    clip-path: path('M 0 408 Q 72 408 80 408 Q 85.5 382.25 95.75 362.9375 Q 126.5 305 200 305 H 337 Q 410.5 305 441.25 221.1875 Q 456 180.99 457 124 Q 465 156 537 156 V 527 H 0 Z');
+  }
+}
+
+@keyframes final-eck-home-glow-color {
+  from { --final-eck-home-glow-x: 14%; --final-eck-home-glow-color-mix: 0%; }
+  to { --final-eck-home-glow-x: 86%; --final-eck-home-glow-color-mix: 100%; }
+}
+
+.final-eck-controls {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  gap: 10px;
+  height: var(--final-eck-controls-height);
+  margin-bottom: calc(-1 * var(--final-eck-controls-height));
+  padding: calc(var(--final-eck-top-inset) + var(--final-eck-controls-inset)) var(--final-eck-controls-inset) 0;
+  pointer-events: none;
+}
+
+.final-eck-controls > :first-child {
+  margin-right: auto;
+}
+
+.final-eck button.final-eck-control {
+  display: grid;
+  place-items: center;
+  width: var(--final-eck-control-size);
+  height: var(--final-eck-control-size);
+  pointer-events: auto;
+  border-radius: 50%;
+  background: var(--final-eck-control-fill);
+  box-shadow: var(--final-eck-control-shadow);
+}
+
+.final-eck-control img {
+  width: 24px;
+  height: 24px;
+}
+
+.final-eck-greeting {
+  position: absolute;
+  inset: calc(147px + var(--final-eck-hero-top-space)) 16px auto 24px;
+  margin: 0;
+  font-size: 27px;
+  font-weight: 500;
+  line-height: 38px;
+  letter-spacing: var(--ls-regular-17);
+}
+
+.final-eck-greeting img {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  margin-inline-start: 4px;
+  vertical-align: -3px;
+}
+
+.final-eck-chips {
+  position: absolute;
+  inset: calc(240px + var(--final-eck-hero-top-space)) 0 auto;
+}
+
+.final-eck-chip-scroll {
+  display: flex;
+  gap: 8px;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding: 0 20px;
+}
+
+:is(.final-eck, .final-eck-focus) button.final-eck-chip {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 24px;
+  background: linear-gradient(rgb(255 255 255 / 68%), rgb(255 255 255 / 82%));
+  backdrop-filter: blur(10px) saturate(110%);
+  -webkit-backdrop-filter: blur(10px) saturate(110%);
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / 70%), inset 0 -2px 3px #fff;
+  letter-spacing: var(--ls-regular-17);
+  white-space: nowrap;
+}
+
+html[data-eck-final] :is(.final-eck, .final-eck-focus) button.final-eck-chip {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 72%),
+    inset 0 1px 3px rgb(255 255 255 / 88%),
+    inset 0 -2px 5px rgb(255 255 255 / 96%);
+}
+
+.final-eck-chip img {
+  width: 24px;
+  height: 24px;
+}
+
+.final-eck-composer {
+  position: absolute;
+  inset: auto 8px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 102px;
+  padding: 16px 12px 12px;
+  padding-inline-start: var(--final-eck-composer-inline-start);
+  border-radius: 27px;
+  background: #fff;
+}
+
+.final-eck button.final-eck-prompt {
+  display: block;
+  width: 100%;
+  min-height: 24px;
+  border-radius: 12px;
+  color: #9d9fad;
+  line-height: 24px;
+  letter-spacing: var(--ls-regular-17);
+  text-align: left;
+}
+
+.final-eck-composer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.final-eck button:is(.final-eck-attach, .final-eck-send) {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+.final-eck button.final-eck-attach {
+  width: 24px;
+  margin-inline-start: var(--final-eck-clip-offset);
+}
+
+.final-eck-attach img {
+  rotate: var(--final-eck-clip-angle, 0deg);
+}
+
+.final-eck button.final-eck-send {
+  background: var(--final-eck-empty-send-fill);
+  box-shadow: none;
+}
+
+.final-eck-composer-actions img {
+  width: 24px;
+  height: 24px;
+}
+
+.final-eck-send img {
+  filter: brightness(0) invert(1);
+}
+
+html[data-eck-final] .final-eck-mvp-dock,
+html[data-eck-final] #directoryView[data-mode="chats"][data-eck-mvp-directory] .page-input.ai-input,
+html[data-eck-final][data-hub-update='3']
+  #chatView[data-ai-status="active"]:not(.is-empty, .is-contact, .has-task-questionnaire) #assistantComposer.ai-input {
+  --final-eck-rim-display: block;
+  border: 1px solid #fff;
+  border-radius: 28px;
+  background: linear-gradient(172deg,
+    rgb(255 255 255 / 96%) 2%, rgb(255 255 255 / 82%) 36%,
+    rgb(255 255 255 / 76%) 72%, rgb(255 255 255 / 90%));
+  box-shadow:
+    inset 0 5px 6px -4px rgb(255 255 255 / 85%),
+    inset 0 -4px 5px -4px rgb(255 255 255 / 58%),
+    var(--final-eck-rim-shadow);
+  -webkit-backdrop-filter: blur(12px) saturate(1.18);
+  backdrop-filter: blur(12px) saturate(1.18);
+  color: rgb(5 8 29 / 38%);
+}
+
+html[data-eck-final] .final-eck-mvp-dock {
+  height: 56px;
+}
+
+#assistantComposer > .final-eck-compact-label,
+.page-input > .final-eck-compact-label {
+  display: none;
+}
+
+html[data-eck-final] .final-eck-mvp-dock > .final-eck-compact-label,
+html[data-eck-final] #directoryView[data-mode="chats"][data-eck-mvp-directory] .page-input > .final-eck-compact-label,
+html[data-eck-final]
+  #chatView[data-ai-status="active"]:not(.is-empty, .is-contact, .has-task-questionnaire, .has-keyboard)
+  #chatInput:placeholder-shown ~ .final-eck-compact-label {
+  display: block;
+  position: absolute;
+  inset: 15px 15px auto 51px;
+  overflow: hidden;
+  color: rgb(5 8 29 / 38%);
+  font: 400 17px / 24px var(--font-family);
+  letter-spacing: var(--ls-regular-17);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+html[data-eck-final] .final-eck-mvp-dock img {
+  inset-inline-start: 15px;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  html[data-eck-final] .final-eck-mvp-dock,
+  html[data-eck-final] #directoryView[data-mode="chats"][data-eck-mvp-directory] .page-input.ai-input,
+  html[data-eck-final][data-hub-update='3']
+    #chatView[data-ai-status="active"]:not(.is-empty, .is-contact, .has-task-questionnaire) #assistantComposer.ai-input {
+    background: #fff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+.final-eck-dock-rim {
+  --final-eck-rim-width: 2.5px;
+  display: var(--final-eck-rim-display, none);
+  position: absolute;
+  inset: -1px;
+  padding: var(--final-eck-rim-width);
+  border-radius: inherit;
+  pointer-events: none;
+  background: var(--final-eck-rim-fill);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (offset-path: inset(1.5px round 26.5px)) {
+    html[data-eck-final] .final-eck-dock-rim::before,
+    html[data-eck-final] .final-eck-dock-rim::after {
+      --dock-rim-accent: var(--final-eck-pink);
+      --dock-rim-accent-strength: 34%;
+      content: '';
+      position: absolute;
+      inset: 0 auto auto 0;
+      width: min(50%, 166px);
+      height: 48px;
+      background: radial-gradient(ellipse closest-side,
+        color-mix(in srgb, var(--dock-rim-accent) var(--dock-rim-accent-strength), transparent),
+        rgb(246 77 148 / 21%) 56%, transparent);
+      offset-path: inset(calc(var(--final-eck-rim-width) / 2) round calc(28px - var(--final-eck-rim-width) / 2));
+      offset-rotate: 0deg;
+      animation: final-eck-dock-rim-travel 12s linear infinite var(--dock-rim-play-state, paused);
+    }
+
+    html[data-eck-final] .final-eck-dock-rim::after {
+      --dock-rim-accent: var(--final-eck-red);
+      --dock-rim-accent-strength: 46%;
+      animation-delay: -6s;
+    }
+
+    html[data-eck-final] #stage.is-spotlight:not(.is-subview)
+      .final-eck-mvp-dock[data-visible] > .final-eck-dock-rim,
+    html[data-eck-final] #chatView.is-active[data-ai-status="active"]:not(.is-empty, .is-contact, .has-task-questionnaire)
+      #assistantComposer > .final-eck-dock-rim,
+    html[data-eck-final] #directoryView.is-active[data-mode="chats"][data-eck-mvp-directory] .page-input > .final-eck-dock-rim {
+      --dock-rim-play-state: running;
+    }
+  }
+}
+
+@keyframes final-eck-dock-rim-travel {
+  to { offset-distance: 100%; }
+}
+
+.final-eck-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  min-height: 100px;
+  margin-top: 8px;
+  padding: 0 8px;
+  border-radius: 32px;
+  background: #fff;
+}
+
+.final-eck-shortcuts button {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  grid-template-rows: 40px 20px;
+  align-items: center;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.final-eck-shortcuts img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.final-eck-library {
+  --final-eck-library-inset: 20px;
+  --final-eck-library-title-height: 40px;
+  --final-eck-library-header-bottom: 12px;
+  --final-eck-library-fade: 36px;
+  --final-eck-library-pin-top: calc(var(--final-eck-segments-top) - var(--final-eck-library-inset));
+  min-height: calc(100% - var(--final-eck-library-pin-top));
+  margin-top: 8px;
+  padding: 0 var(--final-eck-library-inset) var(--final-eck-library-inset);
+  border-radius: 32px;
+  background: #fff;
+}
+
+html[data-eck-assistant-list] .final-eck-library {
+  --final-eck-library-title-height: 24px;
+  --final-eck-library-header-bottom: 20px;
+}
+
+html[data-eck-assistant-list] #eck-pane-chats {
+  row-gap: 20px;
+}
+
+html[data-eck-assistant-list] .final-eck :is(.eck-stack, .final-eck-tabs),
+html:not([data-eck-assistant-list]) .final-eck :is(.eck-assistant, #eck-chats-title) {
+  display: none;
+}
+
+html[data-eck-final][data-eck-variant='target'] .final-eck-library {
+  padding-bottom: calc(var(--final-eck-library-inset) + var(--final-eck-dock-reserve));
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.final-eck-library-header {
+  position: sticky;
+  top: var(--final-eck-library-pin-top);
+  z-index: 1;
+  margin-inline: calc(-1 * var(--final-eck-library-inset));
+  padding: var(--final-eck-library-inset) var(--final-eck-library-inset) var(--final-eck-library-header-bottom);
+  border-radius: inherit;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+  background: #fff;
+}
+
+.final-eck[data-eck-library-pinned] .final-eck-library-header {
+  background: transparent;
+}
+
+.final-eck-library-header h2 {
+  margin: 0;
+  font-size: 18px;
+  line-height: var(--final-eck-library-title-height);
+  font-weight: 500;
+}
+
+.final-eck-tabs.seg-track {
+  height: var(--final-eck-library-title-height);
+  gap: 8px;
+}
+
+.final-eck[data-eck-library-pinned] .final-eck-tabs {
+  background: #eeeef0;
+}
+
+.final-eck-pane {
+  display: grid;
+  gap: 24px;
+}
+
+html:not([data-eck-assistant-list]) .final-eck-pane {
+  margin-top: 12px;
+}
+
+.final-eck-pane[hidden] {
+  display: none;
+}
+
+.final-eck-pane > button {
+  scroll-margin-top: calc(var(--final-eck-segments-top) + var(--final-eck-library-title-height) + var(--final-eck-library-fade) - var(--final-eck-focus-clearance));
+}
+
+.final-eck button.final-eck-chat {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  min-height: 48px;
+  padding-right: 16px;
+  border-radius: 16px;
+  text-align: left;
+}
+
+.final-eck button.final-eck-chat:has(.final-eck-unread) {
+  grid-template-columns: 48px minmax(0, 1fr) 16px;
+  padding-right: 0;
+}
+
+.final-eck-chat-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  background: url('assets/figma/final-eck/chat-tile.svg') center no-repeat;
+}
+
+.final-eck-chat-icon img {
+  width: 24px;
+  height: 24px;
+}
+
+.final-eck-chat-copy {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+
+.final-eck-chat-copy > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.final-eck-chat-preview {
+  color: var(--final-eck-secondary);
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: var(--ls-regular-15);
+}
+
+.final-eck-chat-title {
+  letter-spacing: var(--ls-regular-17);
+}
+
+.final-eck-unread {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(160deg, var(--final-eck-red) 18%, var(--final-eck-pink) 100%);
+}
+
+/* The empty final chat keeps the hero while the shared composer and keyboard move. */
+.final-eck-focus {
+  display: none;
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  height: calc(var(--hub-glow-top, 300px) + 76px);
+  overflow: visible;
+  border-radius: 0;
+  pointer-events: none;
+  color: var(--final-eck-ink);
+  font: 400 17px/24px var(--font-family);
+  container: final-eck-focus / size;
+}
+
+html[data-eck-final] #chatView.is-active.is-empty:not(.is-contact, .has-task-questionnaire) {
+  top: var(--final-eck-sheet-edge);
+  border-radius: 0;
+  clip-path: none;
+  background: var(--final-eck-sheet);
+  box-shadow: none;
+}
+
+html[data-eck-final] #chatView.is-active.is-empty:not(.is-contact, .has-task-questionnaire) .final-eck-focus {
+  display: block;
+}
+
+html[data-eck-final] #chatView.is-active.is-empty:not(.is-contact, .has-task-questionnaire) .flow-header {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html[data-eck-final] #chatView.is-active.is-empty:not(.is-contact, .has-task-questionnaire) .flow-header::before {
+  content: none;
+}
+
+html[data-eck-final] #stage:has(#chatView.is-active.is-empty:not(.is-contact, .has-task-questionnaire)) :is(.upper, .upper *, #chatEmptyIntro, #chatView .hub-transcript-glass),
+html[data-eck-final]:not([data-eck-variant='mvp']) #chatView.is-active.is-empty:not(.is-contact, .has-task-questionnaire) > .focus-ambient {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* The live landing fades beneath the keyboard during the opening handoff. */
+html[data-eck-final] #stage.is-eck-focus-opening #mainLayer {
+  visibility: visible;
+  opacity: 1;
+}
+
+html[data-eck-final] #stage.is-eck-focus-opening .final-eck {
+  display: block;
+}
+
+html[data-eck-final] #stage.is-eck-focus-opening #chatView {
+  background: transparent;
+}
+
+html[data-eck-final] #stage.is-eck-focus-opening :is(
+  .final-eck-controls,
+  .final-eck .final-eck-hero > :not(.final-eck-hero-art)
+) {
+  visibility: hidden;
+}
+
+html[data-eck-final][data-eck-variant='mvp'] #stage.is-eck-focus-opening .final-eck .final-eck-mvp-stories:not([hidden]) {
+  visibility: visible;
+}
+
+html[data-eck-final][data-eck-variant='mvp'][data-eck-without-threads]
+  #stage.is-eck-focus-opening .final-eck .final-eck-hero > .final-eck-card-light {
+  visibility: visible;
+}
+
+html[data-eck-final] #stage.is-eck-focus-opening .final-eck > :is(
+  .final-eck-shortcuts, .eck-stack, .eck-assistant, .final-eck-library, .final-eck-mvp-sections
+) {
+  position: relative;
+  z-index: 1;
+}
+
+.final-eck-focus .final-eck-hero-art {
+  inset: 0 0 auto;
+  height: calc(var(--embed-height, 852px) - var(--final-eck-sheet-edge));
+  border-radius: 0;
+  clip-path: inset(0 round 0px);
+}
+
+.final-eck-focus .final-eck-glow {
+  /* Keep the light 8px below the composer, as on the landing card. */
+  top: calc(var(--hub-glow-top, 300px) + 68px - var(--final-eck-home-hero-height));
+  bottom: auto;
+}
+
+.final-eck-focus .final-eck-greeting {
+  top: clamp(72px, calc(100% - 288px), 43%);
+  right: 25px;
+  left: 33px;
+}
+
+.final-eck-focus .final-eck-chips {
+  top: clamp(134px, calc(100% - 195px), 57%);
+  right: 9px;
+  left: 9px;
+  pointer-events: auto;
+}
+
+html[data-eck-final] .final-eck-focus .final-eck-greeting {
+  top: clamp(72px, calc(100% - 282px), 45%);
+  left: 24px;
+}
+
+html[data-eck-final] .final-eck-focus .final-eck-chips {
+  top: clamp(128px, calc(100% - 190px), 60%);
+}
+
+html[data-eck-final] #chatView.is-empty:not(.is-contact, .has-task-questionnaire) .flow-header h1 {
+  display: none;
+}
+
+html[data-eck-final] #chatView.is-empty .hub-compose-note {
+  bottom: calc(var(--keyboard-height, 333px) + 4px);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+html[data-eck-final] #chatView:is(.is-empty, .has-keyboard):not(.is-contact, .has-task-questionnaire) #chatSend:disabled {
+  opacity: .5;
+}
+
+@container final-eck-focus (max-height: 380px) {
+  .final-eck-focus .final-eck-greeting {
+    font-size: clamp(20px, 6.5cqh, 27px);
+    line-height: clamp(28px, 9.5cqh, 38px);
+  }
+}
+
+@container final-eck-focus (max-height: 320px) {
+  .final-eck-focus .final-eck-greeting {
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .final-eck-focus button.final-eck-chip {
+    min-height: 36px;
+    font-size: 15px;
+  }
+}
+
+html[data-eck-final] body:not(.native-keyboard) #chatView.is-active.has-keyboard:not(.is-contact, .has-task-questionnaire) {
+  --keyboard-height: clamp(222px, calc(var(--embed-height, 852px) - 410px), 341px);
+}
+
+html[data-eck-final] body:not(.native-keyboard) #chatView:is(.is-empty, .has-keyboard).is-active:not(.is-contact, .has-task-questionnaire) #iosKeyboard {
+  height: var(--keyboard-height);
+}
+
+html[data-eck-final] body:not(.native-keyboard) #chatView:is(.is-empty, .has-keyboard).is-active:not(.is-contact, .has-task-questionnaire) #iosKeyboard img {
+  height: 100%;
+}
+
+html[data-eck-final] #chatView:is(.is-empty, .has-keyboard).is-active:not(.is-contact, .has-task-questionnaire) #assistantComposer.ai-input {
+  border-radius: 27px;
+  background: #fff;
+  box-shadow: none;
+}
+
+html[data-eck-final] #chatView:is(.is-empty, .has-keyboard).is-active:not(.is-contact, .has-task-questionnaire) #assistantComposer :is(.field-grad, .field-inner, .field-glass) {
+  display: none;
+}
+
+html[data-eck-final] #chatView:is(.is-empty, .has-keyboard).is-active:not(.is-contact, .has-task-questionnaire) #assistantComposer::before {
+  left: calc(var(--final-eck-composer-inline-start) + var(--final-eck-clip-offset));
+  top: auto;
+  bottom: 12px;
+  width: 24px;
+  height: 36px;
+  background: url('assets/figma/final-eck/paperclip.svg') center / 24px no-repeat;
+  rotate: var(--final-eck-clip-angle, 0deg);
+  transform: none;
+}
+
+html[data-eck-final] #chatView:is(.is-empty, .has-keyboard).is-active:not(.is-contact, .has-task-questionnaire) #chatInput {
+  top: 16px;
+  left: var(--final-eck-composer-inline-start) !important;
+  min-height: 24px;
+  max-height: calc(100% - 68px);
+  padding: 0;
+  transform: none;
+  color: var(--final-eck-ink);
+  font-size: 17px;
+  line-height: 24px;
+  letter-spacing: var(--ls-regular-17);
+}
+
+html[data-eck-final] #chatView:is(.is-empty, .has-keyboard).is-active:not(.is-contact, .has-task-questionnaire) #chatInput::placeholder {
+  color: #9d9fad;
+}
+
+html[data-eck-final] #chatView:is(.is-empty, .has-keyboard).is-active:not(.is-contact, .has-task-questionnaire) #assistantComposer #chatSend {
+  top: auto;
+  right: 12px;
+  bottom: 12px;
+  visibility: visible;
+  transform: none;
+  background: var(--final-eck-send-fill);
+  box-shadow: var(--final-eck-send-shadow);
+}
+
+/* Extend the tap target without moving the visible send control. */
+html[data-eck-final] #chatView.is-active:not(.is-contact, .has-task-questionnaire) #chatSend:enabled::after {
+  position: absolute;
+  inset: -10px;
+  content: '';
+}
+
+.eck-touch-haptic {
+  position: absolute;
+  top: anchor(top);
+  left: anchor(left);
+  width: anchor-size(width);
+  height: anchor-size(height);
+  z-index: 4;
+  margin: 0;
+  appearance: auto;
+  opacity: 0;
+  clip-path: inset(0 round 50%);
+  visibility: hidden;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.eck-chat-haptic {
+  position-anchor: --eck-chat-send;
+}
+
+.eck-answer-tap {
+  position: relative;
+}
+
+:where(.eck-send-tap) {
+  position: relative;
+}
+
+.eck-send-tap:disabled > .eck-safari-tap {
+  display: none;
+}
+
+.eck-safari-tap {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html[data-unified-tabbar="true"] #entrySpotlight:has(.eck-safari-tap) {
+  position: relative;
+}
+
+.eck-reply-pulse {
+  position: fixed;
+  inset: 0 auto auto 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.eck-safari-tap input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  appearance: auto;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.eck-answer-tap button:is(:disabled, [aria-pressed="true"]) + .eck-safari-tap {
+  pointer-events: none;
+}
+
+#chatView.is-active:not(.is-contact, .has-task-questionnaire) #chatSend:enabled:has(+ .eck-chat-haptic) {
+  anchor-name: --eck-chat-send;
+}
+
+#chatView.is-active:not(.is-contact, .has-task-questionnaire) #chatSend:enabled + .eck-chat-haptic {
+  visibility: visible;
+}
+
+/* AI pages share the landing controls. Native banking and contact pages keep their own theme. */
+html[data-eck-final][data-hub-update="3"] :is(#chatView:not(.is-contact), #directoryView[data-mode="threads"]) {
+  color: var(--final-eck-ink);
+  --hub-chat-glass: rgb(255 255 255 / 58%);
+}
+
+html[data-eck-final][data-hub-update="3"] :is(#chatView:not(.is-contact) .flow-header, #directoryView[data-mode="threads"] .native-header) .flow-control {
+  background: var(--final-eck-control-fill);
+  box-shadow: var(--final-eck-control-shadow);
+}
+
+html[data-eck-final][data-hub-update="3"] :is(#chatView:not(.is-contact) .flow-header, #directoryView[data-mode="threads"] .native-header)::before {
+  background: linear-gradient(rgb(255 255 255 / 88%), rgb(247 247 249 / 64%));
+}
+
+html[data-eck-final][data-hub-update="3"] #chatView[data-eck-thread-kind] .hub-dialogue-caption {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--final-eck-secondary);
+}
+
+#chatView[data-eck-thread-kind="chat"] {
+  --eck-thread-icon: url('assets/figma/final-eck/chat-message.svg');
+}
+
+#chatView[data-eck-thread-kind="task"] {
+  --eck-thread-icon: url('assets/figma/final-eck/chat-clock.svg');
+}
+
+#chatView[data-eck-thread-kind="insight"] {
+  --eck-thread-icon: url('assets/figma/final-eck/chat-ai.svg');
+}
+
+#chatView[data-eck-thread-kind] .hub-dialogue-caption::before {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  -webkit-mask: var(--eck-thread-icon) center / contain no-repeat;
+  mask: var(--eck-thread-icon) center / contain no-repeat;
+  content: '';
+}
+
+html[data-eck-final][data-hub-update="3"] #chatView:not(.is-contact, .is-empty),
+html[data-eck-final][data-hub-update="3"] #chatView:not(.is-contact, .is-empty) > .focus-ambient {
+  background: var(--final-eck-hero-surface);
+}
+
+/* The scroll edge shades the same surface continuously below the fixed controls. */
+html[data-eck-final][data-hub-update="3"]
+  #chatView[data-ai-status="active"]:not(.is-contact, .is-empty) > .flow-header {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html[data-eck-final][data-hub-update="3"]
+  #chatView[data-ai-status="active"]:not(.is-contact, .is-empty) > .flow-header::before {
+  content: none;
+}
+
+html[data-eck-final]
+  #chatView[data-ai-status="active"]:not(.is-contact, .is-empty) > .eck-mvp-inner-top {
+  top: 0;
+  z-index: 4;
+  display: block;
+  height: 132px;
+}
+
+/* The existing ambient light follows the same composer above the keyboard. */
+html[data-eck-final][data-hub-update="3"] #chatView:not(.is-contact, .is-empty) > .focus-ambient .focus-ambient-light {
+  background:
+    radial-gradient(ellipse at 27% 65%, rgb(239 49 36 / 86%), transparent 58%),
+    radial-gradient(ellipse at 73% 62%, rgb(248 89 197 / 85%), transparent 62%);
+  background-size: 90% 150%, 95% 160%;
+}
+
+html[data-eck-final][data-hub-update="3"] #chatView:not(.is-contact, .is-empty) > .focus-ambient .focus-ambient-scene::before {
+  background: radial-gradient(ellipse 125px 200px at 5% 100%, rgb(239 49 36 / 74%), transparent);
+}
+
+html[data-eck-final][data-hub-update="3"] #chatView:not(.is-contact, .is-empty) > .focus-ambient .focus-ambient-scene::after {
+  background: radial-gradient(ellipse 125px 200px at 95% 100%, rgb(248 89 197 / 76%), transparent);
+}
+
+html[data-eck-final][data-hub-update="3"] #chatView:not(.is-contact, .is-empty) .hub-transcript-glass {
+  background: linear-gradient(rgb(255 255 255 / 5%), rgb(255 255 255 / 32%));
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+html[data-eck-final][data-hub-update="3"] #chatView:not(.is-contact, .is-empty) .chat-scroll {
+  padding-inline: 20px;
+  overflow-x: hidden;
+}
+
+/* The reply-reveal scroller measures this edge, above the composer. */
+html[data-eck-final][data-hub-update="3"] #chatView:not(.is-contact, .is-empty, .has-task-questionnaire) .chat-scroll {
+  bottom: calc(var(--composer-bottom) + var(--composer-height) + 8px);
+  padding-bottom: 24px;
+}
+
+html[data-eck-final][data-hub-update="3"] #chatView:not(.is-contact, .is-empty) .chat-date {
+  margin-right: 0;
+  color: var(--final-eck-secondary);
+}
+
+html[data-eck-final][data-hub-update="3"] #chatView:not(.is-contact, .is-empty) .chat-message {
+  min-width: 0;
+  color: var(--final-eck-ink);
+  overflow-wrap: anywhere;
+}
+
+html[data-eck-final][data-hub-update="3"] #chatView:not(.is-contact, .is-empty) .chat-message.user {
+  padding: 12px 16px;
+  border-radius: 22px 22px 6px 22px;
+  background: white;
+  box-shadow: inset 0 0 0 1px #2121240a;
+}
+
+.eck-revenue-comparison {
+  margin: 20px 0 0;
+  margin-inline-start: -4px;
+  padding: 16px 16px 18px;
+  border-radius: 20px;
+  background: #fff;
+  color: var(--final-eck-ink);
+  font-size: 14px;
+  line-height: 20px;
+  white-space: normal;
+}
+
+.eck-revenue-comparison figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.eck-revenue-axes {
+  margin: 24px 20px 0;
+}
+
+.eck-revenue-plot {
+  --eck-revenue-reveal-duration: 960ms;
+  position: relative;
+  height: 124px;
+}
+
+.eck-revenue-plot canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.eck-revenue-tick {
+  position: absolute;
+  inset-inline: 0;
+  border-top: 1px solid #2121241a;
+}
+
+.eck-revenue-point {
+  position: absolute;
+  width: max-content;
+  white-space: nowrap;
+  padding-bottom: 7px;
+  transform: translate(-50%, -100%);
+  color: #962660;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.eck-revenue-point::after {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border: 2px solid #cd3a91;
+  border-radius: 50%;
+  background: #fff;
+  transform: translate(-50%, -50%);
+  content: '';
+}
+
+.eck-revenue-periods {
+  margin-inline: -16px;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  color: var(--final-eck-secondary);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #chatView.is-active .eck-revenue-plot canvas {
+    animation: eck-revenue-reveal var(--eck-revenue-reveal-duration) cubic-bezier(.33, 0, .67, 1) both;
+  }
+
+  #chatView.is-active .eck-revenue-plot .eck-revenue-point:last-child {
+    animation: eck-revenue-arrival var(--eck-revenue-reveal-duration) linear both;
+  }
+}
+
+@keyframes eck-revenue-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes eck-revenue-arrival {
+  0%, 92% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+html[data-eck-final][data-hub-update="3"] #chatView:not(.is-contact, .is-empty) .hub-answer-feedback {
+  border-top-color: #2121241a;
+}
+
+html[data-eck-final][data-hub-update="3"] #chatView:not(.is-contact, .is-empty) .hub-answer-feedback button[aria-pressed="true"] {
+  background: #f859c51a;
+}
+
+html[data-eck-final][data-hub-update="3"] #chatView:not(.is-contact, .is-empty) :is(.hub-insight-prompts, .detail-actions) button::before {
+  flex-basis: 24px;
+  width: 24px;
+  height: 24px;
+  background: url('assets/figma/final-eck/insight-action.svg') center / contain no-repeat;
+  -webkit-mask: none;
+  mask: none;
+}
+
+html[data-eck-final][data-hub-update="3"] #chatView:not(.is-contact, .is-empty) .hub-statement-options:not(.is-questionnaire) > button {
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #2121240a;
+}
+
+html[data-eck-final][data-hub-update="3"] :is(
+  #chatView:not(.is-contact, .is-empty, .has-task-questionnaire, .has-keyboard) #assistantComposer,
+  #directoryView[data-mode="threads"] .page-input
+).ai-input {
+  border-radius: 26px;
+  background: white;
+  box-shadow: inset 0 0 0 1px #2121240d, 0 4px 14px #5f18330e;
+}
+
+html[data-eck-final][data-hub-update="3"] :is(
+  #chatView:not(.is-contact, .is-empty, .has-task-questionnaire, .has-keyboard) #assistantComposer,
+  #directoryView[data-mode="threads"] .page-input
+) :is(.field-grad, .field-inner, .field-glass) {
+  display: none;
+}
+
+html[data-eck-final][data-hub-update="3"] :is(
+  #chatView:not(.is-contact, .is-empty, .has-task-questionnaire, .has-keyboard) #assistantComposer,
+  #directoryView[data-mode="threads"] .page-input
+)::before {
+  left: 16px;
+  top: 50%;
+  bottom: auto;
+  width: 24px;
+  height: 24px;
+  transform: translateY(-50%);
+  background: transparent url('assets/figma/final-eck/paperclip.svg') center / 24px no-repeat;
+  rotate: var(--final-eck-clip-angle, 0deg);
+  box-shadow: none;
+}
+
+html[data-eck-final][data-hub-update="3"] #chatView:not(.is-contact, .is-empty, .has-task-questionnaire, .has-keyboard) #chatInput {
+  left: 52px !important;
+  width: calc(100% - 108px) !important;
+  color: var(--final-eck-ink);
+}
+
+html[data-eck-final][data-hub-update="3"] :is(
+  #chatView:not(.is-contact, .is-empty, .has-task-questionnaire, .has-keyboard) #chatInput,
+  #directoryView[data-mode="threads"] .page-input .field-text
+)::placeholder {
+  color: var(--final-eck-secondary);
+}
+
+html[data-eck-final][data-hub-update="3"] #chatView:not(.is-contact, .is-empty, .has-task-questionnaire, .has-keyboard) #assistantComposer.ai-input #chatSend {
+  right: 8px;
+  visibility: visible;
+  background: var(--final-eck-send-fill);
+  box-shadow: var(--final-eck-send-shadow);
+}
+
+html[data-eck-final][data-hub-update="3"] #chatView:not(.is-contact, .is-empty, .has-task-questionnaire, .has-keyboard) #assistantComposer.ai-input #chatSend:disabled {
+  opacity: .55;
+}
+
+html[data-eck-final] #chatView.is-active:not(.is-contact, .has-task-questionnaire) #assistantComposer.ai-input #chatSend.is-empty {
+  background: var(--final-eck-empty-send-fill);
+  box-shadow: none;
+  opacity: 1;
+}
+
+html[data-eck-final] #chatView[data-ai-status="active"]:not(.is-empty, .is-contact, .has-task-questionnaire, .has-keyboard) {
+  --composer-bottom: 42px;
+}
+
+html[data-eck-final][data-hub-update='3']
+  #chatView[data-ai-status="active"]:not(.is-empty, .is-contact, .has-task-questionnaire, .has-keyboard) #assistantComposer::before {
+  inset: 15px auto auto 15px;
+  transform: none;
+}
+
+html[data-eck-final][data-hub-update='3']
+  #chatView[data-ai-status="active"]:not(.is-empty, .is-contact, .has-task-questionnaire, .has-keyboard) #chatInput {
+  top: 15px;
+  left: 51px !important;
+  padding: 0;
+  transform: none;
+  font: 400 17px / 24px var(--font-family);
+  letter-spacing: var(--ls-regular-17);
+}
+
+/* Keep the native textarea available for focus while the compact label is painted separately. */
+html[data-eck-final]
+  #chatView[data-ai-status="active"]:not(.is-empty, .is-contact, .has-task-questionnaire, .has-keyboard)
+  #chatInput:placeholder-shown {
+  opacity: 0 !important;
+}
+
+html[data-eck-final] #chatView[data-ai-status="active"]:not(.is-empty, .is-contact, .has-task-questionnaire) #chatInput::placeholder {
+  color: rgb(5 8 29 / 38%);
+}
+
+html[data-eck-final] #chatView[data-ai-status="active"]:not(.is-empty, .is-contact, .has-task-questionnaire) #chatSend.is-empty,
+html[data-eck-final] #chatView[data-ai-status="active"]:not(.is-empty, .is-contact, .has-task-questionnaire) > .focus-ambient .focus-ambient-scene {
+  display: none;
+}
+
+/* Hit area of the existing Return key in the 1179×1023 mock keyboard artwork. */
+#finalEckKeyboardSend {
+  position: absolute;
+  inset: 63.3% auto auto 74.4%;
+  width: 23.5%;
+  height: 13.2%;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  cursor: pointer;
+}
+
+#finalEckKeyboardSend:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -3px;
+}
+
+html[data-eck-final][data-hub-update="3"] #chatView.has-task-questionnaire .hub-task-card {
+  border-color: #21212415;
+  border-radius: 28px;
+  background: #fff;
+}
+
+html[data-eck-final][data-hub-update="3"] #directoryView[data-mode="threads"] {
+  --hub-directory-surface: #f7f7f8;
+  background: var(--hub-directory-surface);
+}
+
+html[data-eck-final][data-hub-update="3"] #directoryView[data-mode="threads"] > .focus-ambient {
+  background: var(--hub-directory-surface);
+}
+
+html[data-eck-final][data-hub-update="3"] #directoryView[data-mode="threads"] > .focus-ambient .focus-ambient-scene {
+  display: none;
+}
+
+html[data-eck-final][data-hub-update="3"] #directoryView[data-mode="threads"] .hub-merged-tabs {
+  gap: 8px;
+  height: 40px;
+  padding: 0;
+  background: transparent;
+}
+
+html[data-eck-final][data-hub-update="3"] #directoryView[data-mode="threads"] .hub-merged-tabs::before {
+  background: transparent;
+}
+
+html[data-eck-final][data-hub-update="3"] #directoryView[data-mode="threads"] .hub-merged-tabs .seg-item {
+  flex: 0 1 auto;
+  min-width: 0;
+  padding-inline: 12px;
+  border-radius: 12px;
+  background: #2637580f;
+  color: var(--final-eck-ink);
+}
+
+html[data-eck-final][data-hub-update="3"] #directoryView[data-mode="threads"] .hub-merged-tabs .seg-item[aria-selected="true"] {
+  background: var(--final-eck-ink);
+  color: #fff;
+}
+
+html[data-eck-final][data-hub-update="3"] #directoryView[data-mode="threads"] .hub-thread-unread {
+  background: var(--final-eck-send-fill);
+}
+
+html[data-eck-final] #stage.is-eck-sheet-push #spotlightShell {
+  clip-path: inset(var(--final-eck-sheet-edge) 0 0 round 38px 38px 0 0) !important;
+}
+
+html[data-eck-final] #stage.is-eck-sheet-push .flow-view.is-active {
+  clip-path: none !important;
+  border-radius: 0 !important;
+}
+
+html[data-eck-final] #stage :is(#directoryBack, #chatBack)[hidden] {
+  display: none !important;
+}
+
+html[data-eck-final] #stage.is-eck-pulling #mainLayer {
+  visibility: visible;
+  opacity: 1;
+  transform-origin: top center;
+  transform: translateY(-6px) scale(.94);
+  filter: brightness(.94);
+  transition: none !important;
+  pointer-events: none;
+}
+html[data-eck-final] #stage.is-eck-pulling .final-eck {
+  display: block;
+}
+html[data-eck-final] #stage.is-eck-pulling .flow-view.is-active {
+  user-select: none;
+  transition: none !important;
+}
+
+html[data-eck-final] #stage.is-eck-thread-pulling #mainLayer {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: none;
+}
+html[data-eck-final] #stage.is-eck-thread-pulling .final-eck {
+  display: block;
+}
+html[data-eck-final] #stage.is-eck-thread-pulling .flow-view.is-behind {
+  visibility: hidden !important;
+}
+html[data-eck-final] #stage.is-eck-thread-pulling #chatView {
+  transition: none !important;
+  user-select: none;
+}
+
+/* Keep the sheet, shade and dashboard on the same interactive timeline. */
+html[data-eck-final] #stage.is-eck-home-pulling #spotlightShell {
+  transform: translate3d(0, calc((100% - var(--final-eck-sheet-edge)) * var(--eck-pull-progress)), 0);
+  transition: none;
+  user-select: none;
+}
+html[data-eck-final] #stage.is-eck-home-pulling #entryPoint {
+  transform: scale(calc(.94 + .06 * var(--eck-pull-progress)));
+  transition: none;
+}
+html[data-eck-final] #stage.is-eck-home-pulling .viewport::after {
+  opacity: calc(.68 * (1 - var(--eck-pull-progress)));
+  transition: none;
+}
+
+html[data-eck-final] #chatView .hub-suggestions {
+  bottom: calc(var(--composer-bottom) + var(--composer-height) + 12px);
+  max-height: calc(100% - var(--composer-bottom) - var(--composer-height) - 88px);
+  overscroll-behavior: contain;
+}
+html[data-eck-final] #chatView .hub-suggestions button {
+  height: 50px;
+  padding: 12px 20px 14px;
+  gap: 12px;
+  font: 400 17px/24px var(--font-family);
+  letter-spacing: -.35px;
+  color: rgb(3 3 6 / 88%);
+}
+html[data-eck-final] #chatView .hub-suggestions img {
+  flex: none;
+  filter: none;
+  opacity: .88;
+}
+html[data-eck-final] #chatView .hub-suggestions span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A growing reply never paints into the choices below it. */
+html[data-eck-final] #chatMessages .hub-answer-revealing {
+  overflow: clip;
+}
+html[data-eck-final] #chatMessages :is(.hub-answer-feedback, .detail-actions, .hub-insight-prompts) button,
+html[data-eck-final] .eck-stack-news {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+html[data-eck-final][data-hub-update="3"] #stage .hub-feedback-toast.is-rating {
+  pointer-events: none;
+}

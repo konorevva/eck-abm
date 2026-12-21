@@ -1,0 +1,417 @@
+@property --eck-phone-keyboard-inset {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --eck-phone-composer-handoff {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --eck-phone-thread-composer-progress {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --composer-height {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 64px;
+}
+
+html[data-eck-presentation="phone"] {
+  --eck-phone-bottom-inset: 12px;
+  background: #f2f3f5;
+  color-scheme: light;
+}
+
+html[data-eck-presentation="phone"] .stage-wrap {
+  top: var(--eck-phone-viewport-top, 0px);
+  right: env(safe-area-inset-right, 0px);
+  bottom: auto;
+  left: env(safe-area-inset-left, 0px);
+  height: 100vh;
+  height: var(--eck-phone-layout-height, 100dvh);
+  padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px);
+}
+
+html[data-eck-presentation="phone"] #stage {
+  --final-eck-sheet-edge: 24px;
+  background: #4e4e4e;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform: none;
+  transition: --eck-phone-keyboard-inset 105ms cubic-bezier(.18, .68, .27, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-eck-presentation="phone"] #stage {
+    transition: none;
+  }
+}
+
+/* The sheet viewport clips all routes at the phone's top edge. */
+html[data-eck-presentation="phone"] #stage #spotlightShell {
+  clip-path: none;
+}
+
+html[data-eck-presentation="phone"] :is(.viewport, .sheet, .sheet-list, .content-pane) {
+  width: 100%;
+}
+
+html[data-eck-presentation="phone"] :is(.status-bar, #homeIndicator, #iosKeyboard) {
+  display: none;
+}
+
+/* Align the bank's live controls with the raster, cropped below its status bar. */
+html[data-eck-presentation="phone"] #entryPoint {
+  --bank-unit: calc(100cqw / 393);
+  --dashboard-actions-top: 651;
+}
+
+html[data-eck-presentation="phone"] #stage #entryPoint::before {
+  content: none;
+}
+
+html[data-eck-presentation="phone"] #stage #entryPoint .dashboard-render {
+  inset: calc(-44 * var(--bank-unit)) 0 auto;
+  width: 100%;
+  height: auto;
+  clip-path: inset(calc(44 / 852 * 100%) 0 calc(157 / 852 * 100%));
+  mask-image: linear-gradient(to bottom,
+    #000 calc(136 * var(--bank-unit)), transparent calc(137 * var(--bank-unit)) calc(209 * var(--bank-unit)),
+    #000 calc(210 * var(--bank-unit)));
+}
+
+html[data-eck-presentation="phone"] #entryPoint::after {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  height: 82px;
+  background: linear-gradient(transparent, rgb(242 243 245 / 88%) 86%, #f2f3f5);
+  pointer-events: none;
+  content: '';
+}
+
+html[data-eck-presentation="phone"] .hub-dashboard-actions {
+  inset: calc(20 * var(--bank-unit)) 0 auto calc(262 * var(--bank-unit));
+  width: auto;
+  height: calc(66 * var(--bank-unit));
+}
+
+html[data-eck-presentation="phone"] .hub-dashboard-profile {
+  inset: calc(9 * var(--bank-unit)) 16px auto auto;
+}
+
+html[data-eck-presentation="phone"] .hub-dashboard-role {
+  top: calc(53 * var(--bank-unit));
+  left: calc(76 * var(--bank-unit));
+}
+
+html[data-eck-presentation="phone"] #entrySearch {
+  top: calc(103 * var(--bank-unit));
+  inset-inline: calc(20 * var(--bank-unit));
+  width: auto;
+  height: max(44px, calc(52 * var(--bank-unit)));
+}
+
+html[data-eck-presentation="phone"][data-hub-update="3"] #entryPoint .entry-tabbar {
+  inset-inline: 12px;
+  bottom: 8px;
+  width: auto;
+  background: rgb(250 250 252 / 94%);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html[data-eck-presentation="phone"][data-unified-tabbar="false"] #entryPoint .entry-tabbar {
+  right: 86px;
+}
+
+/* Keep the animated glow and rim inside one rounded landing card.
+   The full-screen conversation has its own edge. */
+html[data-eck-presentation="phone"] .final-eck > .final-eck-hero {
+  clip-path: inset(0 round 32px);
+}
+
+html[data-eck-presentation="phone"] #stage :is(.final-eck-mvp-dock, #directoryView .page-input-dock) {
+  bottom: var(--eck-phone-bottom-inset);
+}
+
+html[data-eck-presentation="phone"] #stage #chatView:not(.has-keyboard) {
+  --composer-bottom: calc(var(--eck-phone-bottom-inset) + var(--keyboard-height));
+}
+
+html[data-eck-presentation="phone"] #stage #chatView {
+  --keyboard-height: var(--eck-phone-keyboard-inset, 0px);
+}
+
+/* Release the occlusion inset on the same clock as the input and glow. */
+html[data-eck-presentation="phone"] #stage #chatView[data-eck-shared-lift] {
+  --eck-phone-composer-handoff: calc(var(--eck-lift-keyboard, 0px) * var(--eck-focus-lift-remaining));
+}
+
+/* Move with the viewport independently of composer transform animations. */
+html[data-eck-presentation="phone"] #assistantComposer {
+  margin-block-start: calc(-1 * max(var(--keyboard-height, 0px), var(--eck-phone-composer-handoff, 0px)));
+}
+
+/* Follow the shrinking keyboard inset directly after closing the keyboard. */
+html[data-eck-presentation="phone"] #stage:not(.is-eck-history-handoff):has(
+  #chatView.is-active:not(.has-keyboard, .is-contact, .has-task-questionnaire)
+) {
+  transition: none;
+}
+
+html[data-eck-presentation="phone"] #stage:not(.is-eck-history-handoff)
+  #chatView.is-active:not(.has-keyboard, .is-contact, .has-task-questionnaire) #assistantComposer {
+  margin-block-start: calc(-1 * var(--keyboard-height, 0px));
+}
+
+html[data-eck-presentation="phone"][data-eck-variant="mvp"] .final-eck-focus .final-eck-glow {
+  margin-block-start: calc(var(--keyboard-height, 0px) - max(var(--keyboard-height, 0px), var(--eck-phone-composer-handoff, 0px)));
+}
+
+/* Keep the label and controls on the same morph as the thread field. */
+html[data-eck-presentation="phone"] #stage #chatView #assistantComposer[data-eck-phone-thread] {
+  --progress: var(--eck-phone-thread-composer-progress);
+  --surface-progress: calc(var(--progress) * var(--progress) * (3 - 2 * var(--progress)));
+  --thread-placeholder-color: color-mix(in srgb, rgb(5 8 29 / 38%), #9d9fad calc(100% * var(--progress)));
+  background: linear-gradient(172deg,
+    rgb(255 255 255 / calc(96% + 4% * var(--surface-progress))) 2%,
+    rgb(255 255 255 / calc(82% + 18% * var(--surface-progress))) 36%,
+    rgb(255 255 255 / calc(76% + 24% * var(--surface-progress))) 72%,
+    rgb(255 255 255 / calc(90% + 10% * var(--surface-progress))));
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  html[data-eck-presentation="phone"] #stage #chatView #assistantComposer[data-eck-phone-thread] {
+    background: #fff;
+  }
+}
+
+html[data-eck-presentation="phone"] #stage #chatView #assistantComposer[data-eck-phone-thread][data-ai-state="focused"] {
+  --eck-phone-thread-composer-progress: 1;
+}
+
+html[data-eck-presentation="phone"] #stage #chatView #assistantComposer[data-eck-phone-thread] > :is(#chatInput, .final-eck-compact-label) {
+  top: calc(15px + 1px * var(--progress));
+  left: calc(51px + (var(--final-eck-composer-inline-start) - 51px) * var(--progress)) !important;
+}
+
+html[data-eck-presentation="phone"] #stage #chatView #assistantComposer[data-eck-phone-thread] #chatInput::placeholder,
+html[data-eck-presentation="phone"] #stage #chatView #assistantComposer[data-eck-phone-thread] > .final-eck-compact-label {
+  color: var(--thread-placeholder-color);
+}
+
+html[data-eck-presentation="phone"] #stage #chatView #assistantComposer[data-eck-phone-thread]::before {
+  top: auto;
+  left: calc(15px + (var(--final-eck-composer-inline-start) + var(--final-eck-clip-offset) - 15px) * var(--progress));
+  bottom: calc(15px + 3px * var(--progress));
+  height: 24px;
+  transform: none;
+}
+
+html[data-eck-presentation="phone"] #stage #chatView #assistantComposer[data-eck-phone-thread] #chatSend {
+  top: auto;
+  right: calc(8px + 4px * var(--progress));
+  bottom: calc(9px + 3px * var(--progress));
+  transform: none;
+}
+
+@media (any-pointer: coarse) {
+  html[data-eck-presentation="phone"] #stage #chatView :is(.chat-scroll, #contactComposer) {
+    transition-property: none;
+  }
+
+  html[data-eck-presentation="phone"] #stage #chatView:has(#assistantComposer[data-eck-phone-thread]) .hub-transcript-glass {
+    transition: none;
+  }
+}
+
+/* Soften the web surface up to the edge of the system keyboard. */
+html[data-eck-presentation="phone"] #chatView.is-active.has-keyboard:not(.is-contact, .has-task-questionnaire)::after {
+  position: absolute;
+  inset: auto 0 var(--keyboard-height, 0px);
+  z-index: 7;
+  height: min(24px, var(--keyboard-height, 0px));
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  mask-image: linear-gradient(transparent, #000);
+  pointer-events: none;
+  content: '';
+}
+
+html[data-eck-presentation="phone"] #chatView:has(#assistantComposer[data-eck-phone-thread])::after {
+  --keyboard-edge-blur: clamp(0px, calc(var(--keyboard-height) * .25), 12px);
+  -webkit-backdrop-filter: blur(var(--keyboard-edge-blur));
+  backdrop-filter: blur(var(--keyboard-edge-blur));
+  mask-image: linear-gradient(transparent, #000 24px);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  html[data-eck-presentation="phone"] #chatView.is-active.has-keyboard:not(.is-contact, .has-task-questionnaire)::after {
+    content: none;
+  }
+}
+
+html[data-eck-presentation="phone"] .chat-prompts {
+  width: calc(100% + 29px);
+}
+
+html[data-eck-presentation="phone"] :is(input, textarea, select) {
+  font-size: max(16px, 1em);
+}
+
+@media (max-width: 360px) {
+  html[data-eck-presentation="phone"] .final-eck-greeting {
+    font-size: 23px;
+    line-height: 32px;
+  }
+}
+
+@container final-eck-focus (max-height: 306px) {
+  html[data-eck-presentation="phone"] .final-eck-focus .final-eck-chips {
+    visibility: hidden;
+  }
+}
+
+@container final-eck-focus (max-height: 252px) {
+  html[data-eck-presentation="phone"] .final-eck-focus .final-eck-greeting {
+    visibility: hidden;
+  }
+}
+
+@media (min-width: 600px) and (hover: hover) and (pointer: fine) {
+  html[data-eck-presentation="phone"] .stage-wrap {
+    max-width: 480px;
+    margin-inline: auto;
+  }
+}
+
+/* Preserve the shell's full-height coordinate system inside a stationary rounded clip. */
+html[data-eck-presentation="phone"] .eck-phone-clip {
+  --edge: calc(var(--final-eck-sheet-edge) - var(--final-eck-stack-depth, 0px));
+  position: absolute;
+  inset: var(--edge) 0 0;
+  z-index: 20;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: 38px 38px 0 0;
+  isolation: isolate;
+  transform: translateZ(0);
+}
+html[data-eck-presentation="phone"] #stage .eck-phone-clip > .hub-sheet-viewport {
+  top: calc(0px - var(--edge));
+  clip-path: none;
+}
+
+/* A translucent scrim can expose the light page at the edges of the scaled
+   dashboard on Android. Fade the dashboard into the opaque stage instead. */
+html[data-eck-presentation="phone"] #stage .page-bg {
+  display: none;
+}
+html[data-eck-presentation="phone"] #stage .viewport::after {
+  content: none;
+}
+html[data-eck-presentation="phone"] #stage #entryPoint {
+  /* Extend the bank surface across the 3% gutters while it scales to .94. */
+  box-shadow: 0 0 0 4vw #f2f3f5;
+  transition-property: transform, opacity;
+}
+html[data-eck-presentation="phone"] #stage.is-spotlight #entryPoint {
+  opacity: var(--eck-pull-progress, 0);
+}
+
+/* During a horizontal handoff both pages can move away from the top edge.
+   Keep the fixed sheet filled until the incoming page covers it. */
+html[data-eck-presentation="phone"] #stage:is(.is-eck-thread-pushing, .is-eck-thread-pulling) .eck-phone-clip {
+  background: var(--final-eck-sheet);
+}
+
+html[data-eck-presentation="phone"] #stage.is-eck-thread-pulling #mainLayer {
+  transform: none;
+  transition: none;
+}
+html[data-eck-presentation="phone"] #stage.is-eck-thread-pulling #chatView {
+  border-radius: 0;
+}
+html[data-eck-presentation="phone"] #stage.is-eck-thread-pushing #mainLayer {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+html[data-eck-presentation="phone"] #stage.is-eck-thread-pushing .final-eck {
+  display: block;
+}
+html[data-eck-presentation="phone"] #chatView button {
+  touch-action: manipulation;
+}
+
+/* Only the soft light needs a smaller paint surface. The live type and edge
+   strokes stay at their own resolution. Match the SVG units in final-eck-glow. */
+html[data-eck-presentation="phone"] .final-eck-opening-light {
+  --light-scale: 2;
+  inset: 0 auto auto 0;
+  width: calc(100% / var(--light-scale));
+  height: calc(100% / var(--light-scale));
+  transform-origin: top left;
+  transform: scale(var(--light-scale));
+  border-radius: calc(32px / var(--light-scale));
+}
+
+/* Keep the rounded cap opaque. A backdrop blur here samples the dark scrim
+   outside the moving sheet on some compositors. Fade only below the controls. */
+html[data-eck-presentation="phone"] .eck-mvp-home-top {
+  background: linear-gradient(#fff calc(var(--final-eck-controls-height) + 4px), transparent);
+  opacity: var(--eck-edge-opacity);
+}
+
+html[data-eck-presentation="phone"] .final-eck[data-eck-library-pinned] .final-eck-library-edge {
+  background: linear-gradient(#fff calc(100% - var(--final-eck-library-fade)), transparent);
+}
+
+html[data-eck-presentation="phone"] :is(.eck-mvp-home-top, .final-eck-library-edge, .eck-mvp-inner-top, .eck-mvp-support-top)::before,
+html[data-eck-presentation="phone"] :is(.eck-mvp-home-top, .final-eck-library-edge, .eck-mvp-inner-top, .eck-mvp-support-top)::after,
+html[data-eck-presentation="phone"] :is(.eck-mvp-home-top, .final-eck-library-edge, .eck-mvp-inner-top, .eck-mvp-support-top) > span {
+  display: none;
+}
+
+/* The hero already has a diffuse background underneath the chips. */
+html[data-eck-presentation="phone"] .final-eck-hero button.final-eck-chip {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Keep the scroll fade inside the sheet. Never sample the scrim at its corners. */
+html[data-eck-presentation="phone"] :is(.eck-mvp-inner-top, .eck-mvp-support-top) {
+  background: linear-gradient(#fff 70px, transparent);
+  opacity: var(--eck-edge-opacity);
+}
+
+/* Nested routes without a separate scroll edge use the header itself. */
+/* The controls have their own fill. A separate blur layer can escape the
+   rounded clip while Chrome translates the header sideways. */
+html[data-eck-presentation="phone"] #stage .flow-view > :is(.flow-header, .native-header),
+html[data-eck-presentation="phone"] #stage .flow-view .flow-control {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html[data-eck-presentation="phone"] #stage :is(#notificationsView, #notificationView,
+  #directoryView:not([data-eck-mvp-directory], [data-eck-target-bank-sheet])) > .native-header {
+  background: #fff;
+}
+
+html[data-eck-presentation="phone"][data-hub-update="3"] #stage
+  :is(#chatView:not(.is-empty), #directoryView, #notificationsView, #notificationView)
+  > :is(.flow-header, .native-header)::before {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: linear-gradient(#fff 70%, transparent);
+}

@@ -1,0 +1,421 @@
+html[data-eck-final][data-eck-variant='mvp'] #directoryView[data-mode='eckMailFolders'] {
+  background: #fff;
+}
+
+html[data-eck-final][data-eck-variant='mvp'] #directoryView[data-mode='eckMailFolders'] .final-eck-mvp-letters {
+  padding-top: 12px;
+}
+
+html[data-eck-final][data-eck-variant='mvp'] #directoryView[data-mode='eckMailFolders'] .eck-mvp-row-icon {
+  position: relative;
+  background: #f2f3f5;
+}
+
+html[data-eck-final][data-eck-variant='mvp'] #directoryView[data-mode='letters'] {
+  --eck-mvp-mail-header-height: 70px;
+  background: #fff;
+}
+
+html[data-eck-final][data-eck-variant='mvp'] #directoryView[data-mode='letters'] .native-header {
+  height: var(--eck-mvp-mail-header-height);
+}
+
+html[data-eck-final][data-eck-variant='mvp'] #directoryView[data-mode='letters'] #directoryContent {
+  top: 0;
+  bottom: 0;
+  padding: 0 0 118px;
+  scrollbar-width: none;
+}
+
+html[data-eck-final][data-eck-variant='mvp'] #directoryView[data-mode='letters'] > .eck-mvp-inner-top {
+  height: calc(var(--eck-mvp-mail-header-height) + 56px);
+}
+
+.eck-mvp-mail-filters {
+  position: sticky;
+  top: var(--eck-mvp-mail-header-height);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 56px;
+  margin-top: var(--eck-mvp-mail-header-height);
+  padding: 0 20px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: #fff;
+}
+
+.eck-mvp-mail-filters :is(button, select) {
+  flex: none;
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #f0f1f2;
+  color: var(--final-eck-ink);
+  font: 400 15px/20px var(--font-family);
+  cursor: pointer;
+}
+
+.eck-mvp-mail-filters .eck-mvp-mail-select {
+  background: #0088ef;
+  color: #fff;
+  font-weight: 500;
+}
+
+.eck-mvp-mail-filters select { padding-right: 14px; }
+.eck-mvp-mail-filters :is(button[aria-pressed='true'], select[data-active]) { background: #dceeff; }
+
+.eck-mvp-mail-company-control {
+  position: relative;
+  flex: none;
+  width: 118px;
+}
+
+.eck-mvp-mail-company-control select {
+  display: block;
+  width: 100%;
+  padding-right: 24px;
+  appearance: none;
+  text-overflow: ellipsis;
+}
+
+.eck-mvp-mail-company-control::after {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  width: 6px;
+  height: 6px;
+  border: solid var(--final-eck-ink);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+  content: '';
+}
+
+.eck-mvp-mail-filter-button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+}
+
+.eck-mvp-mail-filter-button::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff4935;
+  content: '';
+}
+
+.eck-mvp-mail-filter-button img { display: block; }
+
+html[data-eck-final][data-eck-variant='mvp'] #directoryView[data-mode='letters'] .eck-mvp-letter {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 108px;
+  padding: 16px 24px;
+  border: 0;
+  background: #fff;
+  color: var(--final-eck-ink);
+  font: 400 15px/24px var(--font-family);
+  text-align: left;
+}
+
+html[data-eck-final][data-eck-variant='mvp'] #directoryView[data-mode='letters'] .eck-mvp-letter[hidden] { display: none; }
+
+html[data-eck-final][data-eck-variant='mvp'] #directoryView[data-mode='letters'] .eck-mvp-letter[data-unread] { font-weight: 500; }
+
+.eck-mvp-letter-select-control {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.eck-mvp-letter-select-control[aria-pressed='true'] { box-shadow: inset 4px 0 #0088ef; }
+.eck-mvp-letter-select-control:focus-visible { outline: 2px solid #0088ef; outline-offset: -2px; }
+
+.eck-mvp-mail-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 24px;
+  margin-bottom: 4px;
+}
+
+.eck-mvp-mail-meta time { margin-left: auto; white-space: nowrap; font-size: 12px; }
+.eck-mvp-mail-meta img { flex: none; }
+
+.eck-mvp-letter :is(.eck-mvp-mail-meta > span, .eck-mvp-letter-subject, .eck-mvp-mail-preview) {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html[data-eck-final][data-eck-variant='mvp'] .eck-mvp-letter .eck-mvp-letter-subject { font-size: inherit; line-height: inherit; }
+.eck-mvp-mail-preview { color: var(--final-eck-secondary); font-weight: 400; }
+
+html[data-eck-final][data-eck-variant='mvp'] .eck-mvp-letter-attachments {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 0;
+}
+
+html[data-eck-final][data-eck-variant='mvp'] .eck-mvp-letter-attachment {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: #f0f1f2;
+  color: var(--final-eck-secondary);
+  font: 400 15px/26px var(--font-family);
+}
+
+.eck-mvp-mail-empty { margin: 24px; color: var(--final-eck-secondary); }
+
+html[data-eck-final][data-eck-variant='mvp'] #directoryView[data-mode='letters'] #directoryAction {
+  z-index: 5;
+  right: 20px;
+  bottom: 50px;
+  left: 20px;
+  height: 56px;
+  border-radius: 12px;
+  background: #111;
+  font-family: var(--font-family);
+}
+
+html[data-eck-final][data-eck-variant='mvp'] #directoryView[data-mode='letters']::after {
+  height: 118px;
+  background: linear-gradient(transparent, #fff 78%);
+}
+
+html[data-eck-final][data-eck-variant='mvp'] #directoryView[data-mode='eckLetter'] #directoryContent {
+  padding: 83px 24px 48px;
+  background: white;
+}
+
+.eck-mvp-mail-form, .eck-mvp-mail-form label { display: grid; gap: 8px; }
+.eck-mvp-mail-form { gap: 20px; }
+
+.eck-mvp-mail-form :is(input, textarea) {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #e5e6e8;
+  border-radius: 12px;
+  font: inherit;
+}
+
+.eck-mvp-mail-form button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: #111;
+  color: #fff;
+  font: inherit;
+}
+
+html[data-eck-final][data-eck-variant='mvp'] #chatView.has-manager-title .flow-header h1 {
+  right: 72px;
+}
+
+html[data-eck-final][data-eck-variant='mvp'] #chatView.is-contact {
+  --eck-contact-keyboard-inset: 0px;
+}
+
+html[data-eck-final][data-eck-variant='mvp'] #chatView.is-contact.has-keyboard {
+  --eck-contact-keyboard-inset: var(--keyboard-height);
+}
+
+html[data-eck-final][data-eck-variant='mvp'] #chatView.is-support { background: #fff; }
+
+html[data-eck-final][data-eck-variant='mvp'] #chatView.is-support:not(.has-keyboard) { --composer-bottom: 42px; }
+
+html[data-eck-final][data-eck-variant='mvp'] #chatView.is-support .flow-header {
+  height: 70px;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html[data-eck-final][data-eck-variant='mvp'] #chatView.is-support .eck-mvp-support-top {
+  --eck-edge-tint-near: 97%;
+  --eck-edge-tint-middle: 86%;
+  top: 0;
+  z-index: 4;
+  display: block;
+  height: 126px;
+}
+
+html[data-eck-final][data-eck-variant='mvp'] #chatView.is-support .flow-header::before,
+html[data-eck-final][data-eck-variant='mvp'] #chatView.is-support .flow-header h1::after,
+html[data-eck-final][data-eck-variant='mvp'] #chatView.is-support :is(.flow-grabber, .nav-threads),
+html[data-eck-final][data-eck-variant='mvp'] #chatView.is-contact .hub-transcript-glass {
+  display: none;
+}
+
+html[data-eck-final][data-eck-variant='mvp'] #chatView.is-support .flow-header h1 {
+  top: 24px;
+  flex-direction: column;
+  height: 44px;
+  padding: 0;
+  color: var(--final-eck-ink);
+  font: 500 17px/22px var(--font-family);
+}
+
+.eck-mvp-support-status {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--final-eck-secondary);
+  font: 400 13px/18px var(--font-family);
+}
+
+.eck-mvp-support-status::before {
+  width: 16px;
+  height: 16px;
+  background: url('assets/figma/final-eck/mvp-support-status.svg') center / contain no-repeat;
+  content: '';
+}
+
+html[data-eck-final][data-eck-variant='mvp'] #chatView.is-support .flow-control {
+  background: var(--final-eck-control-fill);
+  box-shadow: var(--final-eck-control-shadow);
+}
+
+.flow-control.eck-mvp-support-search { display: none; }
+
+html[data-eck-final][data-eck-variant='mvp'] #chatView.is-support #chatSearchToggle { display: none; }
+
+html[data-eck-final][data-eck-variant='mvp'] #chatView.is-support .eck-mvp-support-search {
+  right: 70px;
+  display: grid;
+  pointer-events: none;
+}
+
+html[data-eck-final][data-eck-variant='mvp'] #chatView.is-support .chat-scroll {
+  top: 0;
+  bottom: var(--eck-contact-keyboard-inset);
+  padding: 70px 8px calc(var(--composer-bottom) + var(--composer-height) + 24px - var(--eck-contact-keyboard-inset));
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* Keep the last message above the input while allowing the history to scroll underneath. */
+html[data-eck-final][data-eck-variant='mvp'] #chatView.is-contact.has-manager-title .chat-scroll {
+  bottom: var(--eck-contact-keyboard-inset);
+  padding-bottom: calc(var(--composer-bottom) + var(--composer-height) + 32px - var(--eck-contact-keyboard-inset));
+}
+
+html[data-eck-final][data-eck-variant='mvp'] #chatView.is-support .chat-messages { gap: 12px; }
+
+html[data-eck-final][data-eck-variant='mvp'] #chatView.is-support .chat-message {
+  color: var(--final-eck-ink);
+  font: 400 16px/22px var(--font-family);
+}
+
+html[data-eck-final][data-eck-variant='mvp'] #chatView.is-support .chat-message.assistant {
+  gap: 8px;
+  max-width: 100%;
+  margin-left: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+html[data-eck-final][data-eck-variant='mvp'] #chatView.is-support .chat-message[hidden] { display: none; }
+
+html[data-eck-final][data-eck-variant='mvp'] #chatView.is-support :is(.support-avatar, .eck-mvp-support-avatar-space) {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+}
+
+html[data-eck-final][data-eck-variant='mvp'] #chatView.is-support .support-avatar.bot {
+  background-image: url('assets/figma/final-eck/mvp-support-avatar.png');
+}
+
+html[data-eck-final][data-eck-variant='mvp'] #chatView.is-support .support-bubble,
+html[data-eck-final][data-eck-variant='mvp'] #chatView.is-support .chat-message.user {
+  max-width: min(264px, 100% - 56px);
+  padding: 10px 16px;
+  border-radius: 18px;
+}
+
+html[data-eck-final][data-eck-variant='mvp'] #chatView.is-support .support-bubble {
+  position: relative;
+  border: 0;
+  box-shadow: inset 0 0 0 2px #f0f1f2;
+}
+
+html[data-eck-final][data-eck-variant='mvp'] #chatView.is-support .chat-message:has(.message-author) { padding-top: 22px; }
+
+html[data-eck-final][data-eck-variant='mvp'] #chatView.is-support .message-author {
+  position: absolute;
+  top: -20px;
+  left: 16px;
+  color: var(--final-eck-secondary);
+}
+
+html[data-eck-final][data-eck-variant='mvp'] #chatView.is-support .chat-message.user { background: #f0f1f2; }
+
+html[data-eck-final][data-eck-variant='mvp'] #chatView.is-support .chat-message.support-deleted { color: #999ba8; }
+
+html[data-eck-final][data-eck-variant='mvp'] #chatView.is-support .support-date {
+  margin: 14px 0 8px;
+  color: var(--final-eck-secondary);
+}
+
+html[data-eck-final][data-eck-variant='mvp'] #chatView.is-support .eck-mvp-support-group-start + .chat-message { margin-top: -8px; }
+
+html[data-eck-final][data-eck-variant='mvp'] #chatView.is-contact .eck-mvp-support-bottom {
+  --eck-edge-surface: 240 241 242;
+  bottom: var(--eck-contact-keyboard-inset);
+  z-index: 4;
+  display: block;
+  height: calc(var(--composer-bottom) + var(--composer-height) + 48px - var(--eck-contact-keyboard-inset));
+  transition: bottom var(--final-eck-keyboard-duration) var(--final-eck-keyboard-easing),
+    height var(--final-eck-keyboard-duration) var(--final-eck-keyboard-easing);
+}
+
+html[data-eck-final][data-eck-variant='mvp'] #chatView.is-support #contactComposer {
+  right: 30px;
+  left: 60px;
+  min-height: 42px;
+}
+
+html[data-eck-final][data-eck-variant='mvp'] #chatView.is-contact #contactComposer {
+  background: rgb(255 255 255 / 82%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 74%), 0 2px 8px rgb(33 33 36 / 5%);
+}
+
+html[data-eck-final][data-eck-variant='mvp'] #chatView.is-contact #contactComposer::before {
+  background-color: rgb(255 255 255 / 90%);
+}
+
+html[data-eck-final][data-eck-variant='mvp'] #chatView.is-support #contactComposer::before {
+  background-image: url('assets/figma/final-eck/mvp-support-attachment.svg');
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-eck-final][data-eck-variant='mvp'] #chatView.is-contact .eck-mvp-support-bottom {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  html[data-eck-final][data-eck-variant='mvp'] #chatView.is-contact #contactComposer,
+  html[data-eck-final][data-eck-variant='mvp'] #chatView.is-contact #contactComposer::before {
+    background-color: #fff;
+  }
+}
